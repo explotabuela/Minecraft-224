@@ -58,6 +58,7 @@ public class Admin
                 await LagAsync();
                 await TrampasAsync();
                 await ReinicioAsync();
+                await GeyserAsync();
             }
             catch (Exception ex) { Console.WriteLine($"[Admin] {ex.Message}"); }
             try { await Task.Delay(TimeSpan.FromMinutes(2), cancelar); } catch { }
@@ -128,6 +129,19 @@ public class Admin
     }
 
     // 597: reinicio diario a las 5 de la manana, con aviso de 5 minutos
+    // En PebbleHost: a las 4:30 revisa si hay Geyser/Floodgate nuevos y los deja listos para el reinicio de las 5
+    private DateTime _ultimoGeyser = DateTime.MinValue;
+    private async Task GeyserAsync()
+    {
+        if (Espejo.Instancia is not { Activo: true } espejo) return;
+        var ahora = DateTime.Now;
+        if (ahora.Hour != 4 || ahora.Minute < 30 || ahora.Minute > 45 || _ultimoGeyser.Date == ahora.Date) return;
+        _ultimoGeyser = ahora;
+        var cambios = await espejo.ActualizarGeyserAsync(_config.Version);
+        if (cambios.Count > 0)
+            await AvisarAsync("🔄 Geyser actualizado", string.Join("\n", cambios) + "\n\nSe aplica en el reinicio de las 5 am. El viejo quedó guardado en la carpeta espejo/mods_respaldo del bot.", 0x5865F2);
+    }
+
     private async Task ReinicioAsync()
     {
         var ahora = DateTimeOffset.Now;
@@ -140,6 +154,8 @@ public class Admin
         await Task.Delay(TimeSpan.FromSeconds(50));
         await _rcon.ComandoAsync("say Reiniciando. Ahorita volvemos.");
         await _rcon.ComandoAsync("save-all");
+        // En PebbleHost el reinicio lo hace el panel (tarea programada a las 5:00); aquí solo se avisa y se guarda
+        if (Espejo.Instancia is { Activo: true }) return;
         await Task.Delay(TimeSpan.FromSeconds(5));
         await _rcon.ComandoAsync("stop");
         Console.WriteLine("[Admin] Reinicio programado de las 5 am");

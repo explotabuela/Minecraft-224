@@ -26,6 +26,13 @@ public class Config
     [JsonPropertyName("muertes_en_discord")] public bool MuertesEnDiscord { get; set; } = true;
     // Si un mod del server ya pasa el chat a Discord, pon esto en false para que no salga doble
     [JsonPropertyName("chat_en_discord")] public bool ChatEnDiscord { get; set; } = true;
+    // Server en un hosting (PebbleHost): el bot baja por FTP los archivos que necesita (log, stats, whitelist)
+    [JsonPropertyName("ftp_host")] public string FtpHost { get; set; } = "";
+    [JsonPropertyName("ftp_puerto")] public int FtpPuerto { get; set; } = 21;
+    [JsonPropertyName("ftp_usuario")] public string FtpUsuario { get; set; } = "";
+    [JsonPropertyName("ftp_password")] public string FtpPassword { get; set; } = "";
+    [JsonPropertyName("ftp_tls")] public bool FtpTls { get; set; } = false;
+    [JsonPropertyName("ftp_carpeta")] public string FtpCarpeta { get; set; } = "";
     [JsonPropertyName("discord_token")] public string DiscordToken { get; set; } = "";
     [JsonPropertyName("canal_chat_id")] public string CanalChatId { get; set; } = "";
     [JsonPropertyName("canal_capturas_id")] public string CanalCapturasId { get; set; } = "";

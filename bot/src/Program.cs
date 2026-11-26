@@ -12,6 +12,14 @@ Console.WriteLine($"Hora del bot: {DateTime.Now:dd/MM HH:mm} ({TimeZoneInfo.Loca
 Console.WriteLine("=== BOT 224 ===");
 
 var config = Config.Cargar("config.json");
+// Server en PebbleHost: el bot trabaja con una copia por FTP de los archivos que lee
+var espejo = new Espejo(config);
+if (espejo.Activo)
+{
+    config.CarpetaServer = Path.GetFullPath(Espejo.Carpeta);
+    try { await espejo.PrimeraVezAsync(); }
+    catch (Exception ex) { Console.WriteLine($"[Espejo] No pude conectarme por FTP: {ex.Message}"); }
+}
 var webhook = new Webhook(config.WebhookUrl);
 // Si hay webhook_chat, el chat del juego va a su propio canal; si no, al mismo de siempre
 var webhookChat = string.IsNullOrWhiteSpace(config.WebhookChat) ? webhook : new Webhook(config.WebhookChat);
@@ -122,6 +130,7 @@ var cancelar = new CancellationTokenSource();
 if (discord != null) _ = new Admin(config, rcon, discord, avisos).CorrerAsync(cancelar.Token);
 _ = new Ficha(config, rcon, avisos, github, alias).CorrerAsync(cancelar.Token);
 if (discord != null) _ = new Encuesta(config, discord).CorrerAsync(cancelar.Token);
+if (espejo.Activo) _ = espejo.CorrerAsync(cancelar.Token);
 _ = lector.CorrerAsync(cancelar.Token);
 _ = ranking.CorrerAsync(cancelar.Token);
 _ = pagina.CorrerAsync(cancelar.Token);

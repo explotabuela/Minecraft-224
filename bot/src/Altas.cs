@@ -117,6 +117,7 @@ public class Altas
         try
         {
             if (!AgregarAWhitelistJson(uuid, nombreServer)) return (false, "no encontré whitelist.json (revisa carpeta_server en config.json)");
+            if (Espejo.Instancia is { Activo: true } espejo) await espejo.SubirAsync("whitelist.json");
             var rr = (await _rcon.ComandoAsync("whitelist reload")).Trim();
             Console.WriteLine($"[Whitelist] {nombreServer} agregado directo a whitelist.json ({uuid}). {rr}");
             return (true, "agregado a whitelist.json");
