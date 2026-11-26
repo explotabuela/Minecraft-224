@@ -57,6 +57,24 @@ public class Discord
         }
     }
 
+    // Estado del bot ("Jugando: 5/18", "Peleando contra La Bruja"); se manda otra vez al reconectar
+    private ClientWebSocket? _wsActual;
+    private string _estado = "";
+    private object Presencia() => new
+    {
+        since = (long?)null,
+        activities = string.IsNullOrEmpty(_estado) ? Array.Empty<object>() : new object[] { new { name = "Custom Status", type = 4, state = _estado } },
+        status = "online",
+        afk = false,
+    };
+    public async Task EstadoAsync(string texto)
+    {
+        if (texto == _estado) return;
+        _estado = texto;
+        if (_wsActual is { State: WebSocketState.Open } ws)
+            try { await EnviarGatewayAsync(ws, new { op = 3, d = Presencia() }, CancellationToken.None); } catch { }
+    }
+
     private async Task SesionAsync(CancellationToken cancelar)
     {
         using var ws = new ClientWebSocket();
@@ -79,8 +97,10 @@ public class Discord
                 token = _config.DiscordToken,
                 intents = 1 | 512 | 1024 | 32768,
                 properties = new Dictionary<string, string> { ["os"] = "windows", ["browser"] = "Bot224", ["device"] = "Bot224" },
+                presence = Presencia(),
             },
         }, fin.Token);
+        _wsActual = ws;
 
         try
         {

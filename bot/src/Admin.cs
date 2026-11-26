@@ -59,6 +59,7 @@ public class Admin
                 await TrampasAsync();
                 await ReinicioAsync();
                 await GeyserAsync();
+                await EstadoBotAsync();
             }
             catch (Exception ex) { Console.WriteLine($"[Admin] {ex.Message}"); }
             try { await Task.Delay(TimeSpan.FromMinutes(2), cancelar); } catch { }
@@ -140,6 +141,49 @@ public class Admin
         var cambios = await espejo.ActualizarGeyserAsync(_config.Version);
         if (cambios.Count > 0)
             await AvisarAsync("🔄 Geyser actualizado", string.Join("\n", cambios) + "\n\nSe aplica en el reinicio de las 5 am. El viejo quedó guardado en la carpeta espejo/mods_respaldo del bot.", 0x5865F2);
+    }
+
+    // Idea 14: el estado del bot en Discord dice cuántos juegan o contra qué jefe están peleando
+    private static readonly (string Id, string Nombre)[] JefesEstado =
+    {
+        ("bruja", "La Bruja"), ("muneco", "El Muñeco"), ("viejo", "El Año Viejo"), ("reina", "La Reina Araña"),
+        ("rey", "El Rey Esqueleto"), ("guardian", "El Guardián"), ("ultimo", "El Último"), ("profe", "La Profe"),
+    };
+    private async Task EstadoBotAsync()
+    {
+        string texto;
+        try
+        {
+            var lista = await _rcon.ComandoAsync("list");
+            var peleando = (string?)null;
+            foreach (var (id, nombre) in JefesEstado)
+                if (await ScoreAsync($"#{id}_activo", "j_var") >= 1) { peleando = nombre; break; }
+            if (peleando != null) texto = $"⚔️ Peleando contra {peleando}";
+            else
+            {
+                var m = Regex.Match(lista, @"There are (\d+)");
+                var n = m.Success ? int.Parse(m.Groups[1].Value) : 0;
+                texto = $"⛏️ Jugando: {n}/{TotalJugadores()}";
+            }
+        }
+        catch { texto = "💤 Server apagado"; }
+        await _discord.EstadoAsync(texto);
+    }
+
+    private int TotalJugadores()
+    {
+        try
+        {
+            var ruta = Path.Combine(_config.CarpetaServer, "whitelist.json");
+            if (File.Exists(ruta))
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(ruta));
+                var n = doc.RootElement.GetArrayLength();
+                if (n > 0) return n;
+            }
+        }
+        catch { }
+        return 18;
     }
 
     private async Task ReinicioAsync()
