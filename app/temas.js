@@ -118,7 +118,7 @@
       }
       const aviso = document.createElement("p");
       aviso.className = "aviso-jefe";
-      aviso.textContent = `HOY: ${(deHoy.n || "").toUpperCase()} · 5:10 PM`;
+      aviso.textContent = `HOY: ${(deHoy.n || "").toUpperCase()} · 8:00 PM`;
       const hero = $("#inicio");
       if (hero) hero.prepend(aviso);
     }

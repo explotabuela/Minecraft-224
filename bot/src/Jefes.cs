@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace Bot224;
 
-// Maneja el evento de jefes: aviso un día antes con coordenadas, invocación el sábado
+// Maneja el evento de jefes: aviso un día antes con coordenadas, invocación el martes
 // y la dificultad semanal (+5% por semana desde la inauguración).
 public class Jefes
 {
@@ -23,14 +23,14 @@ public class Jefes
 
     public static readonly Jefe[] Calendario =
     {
-        new("bruja",    "La Bruja del Pantano",       "2026-12-19T17:10:00-07:00", "minecraft:overworld", "minecraft:swamp",            "en un pantano"),
-        new("muneco",   "El Muñeco de Nieve Maldito", "2026-12-26T17:10:00-07:00", "minecraft:overworld", "minecraft:snowy_plains",     "en la nieve"),
-        new("viejo",    "El Año Viejo",               "2027-01-02T17:10:00-07:00", "minecraft:overworld", "minecraft:plains",           "en una planicie"),
-        new("reina",    "La Reina Araña",             "2027-01-09T17:10:00-07:00", "minecraft:overworld", "minecraft:lush_caves",       "bajo tierra, en una cueva frondosa"),
-        new("rey",      "El Rey Esqueleto",           "2027-01-16T17:10:00-07:00", "minecraft:overworld", "minecraft:desert",           "en el desierto"),
-        new("guardian", "El Guardián del Nether",     "2027-01-23T17:10:00-07:00", "minecraft:the_nether", "minecraft:crimson_forest",  "en el Nether, en un bosque carmesí"),
-        new("ultimo",   "El Último",                  "2027-01-30T17:10:00-07:00", "minecraft:overworld", "minecraft:deep_dark",        "sobre la oscuridad profunda"),
-        new("profe",    "La Profe Cristina",          "2027-02-06T17:10:00-07:00", "minecraft:overworld", "minecraft:meadow",           "en una pradera"),
+        new("bruja",    "La Bruja del Pantano",       "2026-12-22T20:00:00-07:00", "minecraft:overworld", "minecraft:swamp",            "en un pantano"),
+        new("muneco",   "El Muñeco de Nieve Maldito", "2026-12-29T20:00:00-07:00", "minecraft:overworld", "minecraft:snowy_plains",     "en la nieve"),
+        new("viejo",    "El Año Viejo",               "2027-01-05T20:00:00-07:00", "minecraft:overworld", "minecraft:plains",           "en una planicie"),
+        new("reina",    "La Reina Araña",             "2027-01-12T20:00:00-07:00", "minecraft:overworld", "minecraft:lush_caves",       "bajo tierra, en una cueva frondosa"),
+        new("rey",      "El Rey Esqueleto",           "2027-01-19T20:00:00-07:00", "minecraft:overworld", "minecraft:desert",           "en el desierto"),
+        new("guardian", "El Guardián del Nether",     "2027-01-26T20:00:00-07:00", "minecraft:the_nether", "minecraft:crimson_forest",  "en el Nether, en un bosque carmesí"),
+        new("ultimo",   "El Último",                  "2027-02-02T20:00:00-07:00", "minecraft:overworld", "minecraft:deep_dark",        "sobre la oscuridad profunda"),
+        new("profe",    "La Profe Cristina",          "2027-02-06T20:00:00-07:00", "minecraft:overworld", "minecraft:meadow",           "en una pradera"),
     };
 
     public static readonly string[][] Misiones =
@@ -131,7 +131,7 @@ public class Jefes
                 await MandarLugarAsync(j, lugar, (int)falta.TotalMinutes);
                 var p = lugar.Split(' ');
                 await _avisos.AnunciarAsync(
-                    $"👑 **MAÑANA A LAS 5:10 PM APARECE {j.Nombre.ToUpper()}**",
+                    $"👑 **MAÑANA A LAS 8:00 PM APARECE {j.Nombre.ToUpper()}**",
                     Cartel(j, $"Lo vieron {j.Pista}, cerca de **X: {p[0]}  Z: {p[2]}**" +
                     (j.Dimension == "minecraft:the_nether" ? " (en el Nether)" : "") +
                     "\nLleguen preparados. Todos los que le peguen se llevan botín."),
@@ -166,7 +166,7 @@ public class Jefes
                 Console.WriteLine($"[Jefes] Portal cerrado para {j.Id}");
             }
 
-            // Invocación el sábado (hasta 1 hora de tolerancia)
+            // Invocación el día del jefe (hasta 1 hora de tolerancia)
             if (falta <= TimeSpan.Zero && falta > TimeSpan.FromHours(-1) && !_e.Hechos.Contains(j.Id + ":invocado"))
             {
                 if (!_e.Lugar.TryGetValue(j.Id, out var lugar))
@@ -193,7 +193,7 @@ public class Jefes
         var nether = j.Dimension == "minecraft:the_nether" ? " (en el Nether)" : "";
         if (min >= 60)
         {
-            await _avisos.AnunciarAsync($"⏰ **En 1 hora aparece {j.Nombre}.** Hoy a las 5:10 pm. Vayan preparando sus cosas.");
+            await _avisos.AnunciarAsync($"⏰ **En 1 hora aparece {j.Nombre}.** Hoy a las 8:00 pm. Vayan preparando sus cosas.");
             return;
         }
         var cuando = min == 5 ? "**¡En 5 minutos!**" : $"En **{min} minutos**";
@@ -214,17 +214,25 @@ public class Jefes
         await _rcon.ComandoAsync("scoreboard players set #jefe_hay j_var 1");
     }
 
-    // Busca el bioma del jefe cerca de un punto random alrededor del spawn y regresa "x y z"
+    // Busca el bioma del jefe cerca del spawn (a menos de 3000 bloques) y regresa "x y z"
     private async Task<string?> BuscarAsync(Jefe j)
     {
         var r = new Random();
-        int ox = r.Next(-1200, 1201), oz = r.Next(-1200, 1201);
-        var resp = await _rcon.ComandoAsync($"execute in {j.Dimension} positioned {ox} 64 {oz} run locate biome {j.Bioma}");
-        var m = Regex.Match(resp, @"\[(-?\d+),\s*(~|-?\d+),\s*(-?\d+)\]");
-        if (!m.Success) { Console.WriteLine($"[Jefes] No encontré {j.Bioma}: {resp}"); return null; }
-        var y = m.Groups[2].Value == "~" ? "100" : m.Groups[2].Value;
-        if (j.Id is "bruja" or "muneco" or "viejo" or "rey" or "ultimo" or "profe") y = "100";
-        return $"{m.Groups[1].Value} {y} {m.Groups[3].Value}";
+        string? mejor = null;
+        for (int intento = 0; intento < 6 && mejor == null; intento++)
+        {
+            var ang = r.NextDouble() * Math.PI * 2; var dist = 300 + r.NextDouble() * 1700;
+            int ox = 80 + (int)(Math.Cos(ang) * dist), oz = 55 + (int)(Math.Sin(ang) * dist);
+            var resp = await _rcon.ComandoAsync($"execute in {j.Dimension} positioned {ox} 64 {oz} run locate biome {j.Bioma}");
+            var m = Regex.Match(resp, @"\[(-?\d+),\s*(~|-?\d+),\s*(-?\d+)\]");
+            if (!m.Success) { Console.WriteLine($"[Jefes] No encontré {j.Bioma}: {resp}"); continue; }
+            int x = int.Parse(m.Groups[1].Value), z = int.Parse(m.Groups[3].Value);
+            if (Math.Sqrt((x - 80.0) * (x - 80.0) + (z - 55.0) * (z - 55.0)) > 3000) continue;
+            var y = m.Groups[2].Value == "~" ? "100" : m.Groups[2].Value;
+            if (j.Id is "bruja" or "muneco" or "viejo" or "rey" or "ultimo" or "profe") y = "100";
+            mejor = $"{x} {y} {z}";
+        }
+        return mejor;
     }
 
     // Día del caos: dos veces al mes, en días al azar (siempre los mismos para ese mes), de 12 pm a 12 pm
@@ -238,7 +246,8 @@ public class Jefes
             foreach (var (a, b) in new[] { (3, 13), (17, 27) })
             {
                 var d = new DateTimeOffset(m.Year, m.Month, r.Next(a, b + 1), 12, 0, 0, ini.Offset);
-                if (d.DayOfWeek == DayOfWeek.Saturday) d = d.AddDays(1); // el sábado es del jefe
+                if (d.DayOfWeek == DayOfWeek.Tuesday) d = d.AddDays(1); // el martes es del jefe
+                if (d.Date == fin.Date) d = d.AddDays(-2); // el día de la final tampoco
                 if (d < ini.AddDays(2) || d.AddDays(1) > fin) continue;
                 yield return d;
             }

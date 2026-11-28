@@ -185,7 +185,7 @@ public partial class Comandos
         return Embed(new
         {
             title = "Calendario de la 224",
-            description = string.Join("\n", lineas) + "\n\nTodos los sabados a las **5:10 pm**.",
+            description = string.Join("\n", lineas) + "\n\nTodos los **martes a las 8:00 pm**. La final es el **sábado 6 de febrero**.",
             color = 0xFFC94D,
         }, ("Ver los jefes", "#jefes"));
     }

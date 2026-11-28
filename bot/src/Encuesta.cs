@@ -33,7 +33,7 @@ public class Encuesta
         new("¿Les late que haya una temporada 2?", new[] { "Sí, obvio", "Sí pero con otro mundo", "Mejor otro juego", "No sé" }),
         new("¿Qué le falta a la página?", new[] { "Más stats", "Más fotos", "Más del Gulag", "Nada, está completa" }),
         new("¿Les gustaría que el Nether fuera más difícil todavía?", new[] { "Sí", "No, ya está pesado", "Que sea difícil pero dé más botín" }),
-        new("¿Qué prefieren para el jefe del sábado?", new[] { "Que sea más largo", "Que pegue más fuerte", "Que tenga más fases", "Así está bien" }),
+        new("¿Qué prefieren para el jefe del martes?", new[] { "Que sea más largo", "Que pegue más fuerte", "Que tenga más fases", "Así está bien" }),
         new("¿Han usado el libro de la 224?", new[] { "Sí, varias veces", "Una vez", "Ni sabía que existía" }),
         new("¿Construyen juntos o cada quien por su lado?", new[] { "Todos juntos", "En equipos chicos", "Cada quien su base", "Depende del día" }),
         new("¿Qué tanto les sirve el tablero del spawn?", new[] { "Mucho", "Más o menos", "No lo he visto" }),

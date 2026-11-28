@@ -1,28 +1,28 @@
 /* Jefes y misiones de la Temporada 1 */
 (function () {
   const JEFES = [
-    { id: "bruja", lema: "Sus pociones no fallan.", c1: "#3d7a3a", c2: "#0e2412", n: "La Bruja del Pantano", f: "2026-12-19T17:10:00-07:00", vida: 400, donde: "En un pantano",
+    { id: "bruja", lema: "Sus pociones no fallan.", c1: "#3d7a3a", c2: "#0e2412", n: "La Bruja del Pantano", f: "2026-12-22T20:00:00-07:00", vida: 400, donde: "En un pantano",
       d: "Avienta pociones, se vuelve invisible y suelta murciélagos. La cuidan sus aprendices.",
       todos: "4 pociones, libro de Reparación y XP", top: "Tótem y Escoba de la Bruja (Empuje II)" },
-    { id: "muneco", lema: "Esta Navidad nadie se salva del frío.", c1: "#5d9bcc", c2: "#0f2440", n: "El Muñeco de Nieve Maldito", f: "2026-12-26T17:10:00-07:00", vida: 470, donde: "En la nieve",
+    { id: "muneco", lema: "Esta Navidad nadie se salva del frío.", c1: "#5d9bcc", c2: "#0f2440", n: "El Muñeco de Nieve Maldito", f: "2026-12-29T20:00:00-07:00", vida: 470, donde: "En la nieve",
       d: "Ventisca, bolas de nieve y esqueletos de hielo. El jefe de Navidad.",
       todos: "Caja de regalo (shulker) con comida, XP y manzana dorada", top: "Tótem y Botas de Hielo" },
-    { id: "viejo", lema: "Se quema a medianoche, y te lleva con él.", c1: "#d9922f", c2: "#3f1a07", n: "El Año Viejo", f: "2027-01-02T17:10:00-07:00", vida: 580, donde: "En una planicie",
+    { id: "viejo", lema: "Se quema a medianoche, y te lleva con él.", c1: "#d9922f", c2: "#3f1a07", n: "El Año Viejo", f: "2027-01-05T20:00:00-07:00", vida: 580, donde: "En una planicie",
       d: "Cohetes que explotan por todos lados. Al final se quema.",
       todos: "64 cohetes y manzana dorada encantada", top: "Tótem y Ballesta de Año Nuevo" },
-    { id: "reina", lema: "Bajo tierra, nadie te oye gritar.", c1: "#7d2b3c", c2: "#160a10", n: "La Reina Araña", f: "2027-01-09T17:10:00-07:00", vida: 700, donde: "Bajo tierra, en una cueva frondosa",
+    { id: "reina", lema: "Bajo tierra, nadie te oye gritar.", c1: "#7d2b3c", c2: "#160a10", n: "La Reina Araña", f: "2027-01-12T20:00:00-07:00", vida: 700, donde: "Bajo tierra, en una cueva frondosa",
       d: "Veneno, saltos y telarañas. Sus crías le hacen escudo.",
       todos: "Plantilla de netherita, 8 diamantes y XP", top: "Tótem y Colmillo de la Reina" },
-    { id: "rey", lema: "El desierto tiene dueño.", c1: "#c9ad5e", c2: "#3a2a0c", n: "El Rey Esqueleto", f: "2027-01-16T17:10:00-07:00", vida: 800, donde: "En el desierto",
+    { id: "rey", lema: "El desierto tiene dueño.", c1: "#c9ad5e", c2: "#3a2a0c", n: "El Rey Esqueleto", f: "2027-01-19T20:00:00-07:00", vida: 800, donde: "En el desierto",
       d: "Lluvia de flechas, rayos y la Guardia Real.",
       todos: "Lingote de netherita, 4 bloques de oro y XP", top: "Arco del Rey y Corona del Rey" },
-    { id: "guardian", lema: "Bienvenidos al fuego.", c1: "#d4542b", c2: "#2e0b06", n: "El Guardián del Nether", f: "2027-01-23T17:10:00-07:00", vida: 1500, donde: "En el Nether, en un bosque carmesí",
+    { id: "guardian", lema: "Bienvenidos al fuego.", c1: "#d4542b", c2: "#2e0b06", n: "El Guardián del Nether", f: "2027-01-26T20:00:00-07:00", vida: 1500, donde: "En el Nether, en un bosque carmesí",
       d: "Un bruto acorazado con un hacha enorme. Lluvia de fuego, centinelas y 1500 de vida.",
       todos: "Lingote de netherita, plantilla y pociones de resistencia al fuego", top: "Tótem y Peto del Guardián" },
-    { id: "ultimo", lema: "Si te escucha, ya valiste.", c1: "#1f5560", c2: "#030d10", n: "El Último", f: "2027-01-30T17:10:00-07:00", vida: 1000, donde: "Sobre la oscuridad profunda",
+    { id: "ultimo", lema: "Si te escucha, ya valiste.", c1: "#1f5560", c2: "#030d10", n: "El Último", f: "2027-02-02T20:00:00-07:00", vida: 1000, donde: "Sobre la oscuridad profunda",
       d: "Un Warden gigante. Si te escucha, corre.",
       todos: "Lingote de netherita, tótem, brújula de recuperación y Sigilo veloz III", top: "Botas de El Último" },
-    { id: "profe", lema: "El examen final.", c1: "#6b45c4", c2: "#160c30", n: "La Profe Cristina", f: "2027-02-06T17:10:00-07:00", vida: "1500 + ???", donde: "En una pradera", final: true,
+    { id: "profe", lema: "El examen final.", c1: "#6b45c4", c2: "#160c30", n: "La Profe Cristina", f: "2027-02-06T20:00:00-07:00", vida: "1500 + ???", donde: "En una pradera", final: true,
       d: "La jefa final. Copias de sí misma, ceguera y Monitores. Y si la vencen... despierta Cristina Digital, el doble de fuerte.",
       todos: "Élitros, 64 cohetes y Diploma de la 224", top: "Regla de la Profe (maza) y Diploma con 10" },
   ];
@@ -98,7 +98,7 @@
       info.innerHTML = `<span class="d-etq">PRÓXIMO ESTRENO</span><h3>${esc(j.n)}</h3><p class="d-lema">${esc(j.lema)}</p>
         <p class="d-desc">${esc(j.d)} ${esc(j.donde)}.</p>
         <div class="reloj d-reloj" id="jefe-reloj"></div>
-        <p class="d-cuando">${fecha(t)} a las 5:10 pm, ${j.vida} de vida</p>
+        <p class="d-cuando">${fecha(t)} a las 8:00 pm, ${j.vida} de vida</p>
         <dl class="p-premio grande"><dt>Para todos</dt><dd>${esc(j.todos)}</dd><dt>Para el #1</dt><dd>${esc(j.top)}</dd></dl>`;
       dest.append(cartel, info);
     }
