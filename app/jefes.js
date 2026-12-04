@@ -37,7 +37,7 @@
     [["Mata al Wither", "1 lingote de netherita"], ["Consigue 20 diamantes", "2 bloques de diamante"], ["Mata 40 creepers", "Cabeza de creeper y 32 de XP"], ["Gana una invasión de aldea", "4 bloques de esmeralda"], "Shulker box"],
     [["Mata 200 mobs", "64 de XP"], ["Mata 20 blazes", "16 pociones de Fuerza II"], ["Comercia 30 veces", "32 esmeraldas"], ["Cómete 2 pasteles (14 rebanadas)", "64 cohetes"], "Tótem"],
   ];
-  const INICIO = new Date("2026-12-15T16:00:00-07:00");
+  const INICIO = new Date("2026-12-19T16:00:00-07:00");
   const SEMANA = 7 * 864e5;
   const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   const fecha = d => `Sáb ${d.getDate()} ${MESES[d.getMonth()]}`;

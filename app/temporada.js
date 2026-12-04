@@ -10,7 +10,7 @@
 
   const esperar = fn => { const ir = () => window.App.listo.then(() => setTimeout(() => fn(window.App), 0)); if (window.App) ir(); else addEventListener("DOMContentLoaded", ir); };
 
-  const INICIO = new Date("2026-12-15T16:00:00-07:00");
+  const INICIO = new Date("2026-12-19T16:00:00-07:00");
   const FIN = new Date("2027-02-06T23:59:00-07:00");
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const MC = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -56,7 +56,7 @@
         const cab = el("header", { class: "tp-cab" },
           el("span", { class: "etq-mini", text: "MINECRAFT 224" }),
           el("h2", { class: "tp-titulo", text: "Temporada 1" }),
-          el("p", { class: "tp-fechas", text: `15 de diciembre de 2026 al 6 de febrero de 2027 · ${enCurso ? (new Date() < INICIO ? "todavía no empieza" : `faltan ${faltan} ${faltan === 1 ? "día" : "días"}`) : "terminada"}` }),
+          el("p", { class: "tp-fechas", text: `19 de diciembre de 2026 al 6 de febrero de 2027 · ${enCurso ? (new Date() < INICIO ? "todavía no empieza" : `faltan ${faltan} ${faltan === 1 ? "día" : "días"}`) : "terminada"}` }),
           el("button", { class: "boton-icono lleno", type: "button", html: icono("play") + "Ver la película", onclick: () => pelicula(dia) }));
 
         const tot = [["Horas jugadas", Math.round(suma("minutos") / 60)], ["Muertes", suma("muertes")], ["Bloques minados", suma("minado")], ["Mobs", suma("mobs")],
@@ -116,7 +116,7 @@
       const c = campeon();
       const L = [];
       const fondo = i => caps.length ? caps[i % caps.length].archivo : null;
-      L.push({ dur: 6000, musica: "intro", html: `<div class="pe-centro"><span class="pe-mini">Minecraft 224 presenta</span><h1 class="pe-grande">Temporada 1</h1><p>15 de diciembre · 6 de febrero</p></div>`, img: fondo(0) });
+      L.push({ dur: 6000, musica: "intro", html: `<div class="pe-centro"><span class="pe-mini">Minecraft 224 presenta</span><h1 class="pe-grande">Temporada 1</h1><p>19 de diciembre · 6 de febrero</p></div>`, img: fondo(0) });
       // Semana por semana
       const semanas = new Map();
       ev.forEach(e => { const s = Math.max(1, semanaDe(e.f)); if (!semanas.has(s)) semanas.set(s, []); semanas.get(s).push(e); });

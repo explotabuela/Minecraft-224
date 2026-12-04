@@ -53,6 +53,11 @@ public class Jefes
 
     private void Guardar() => Archivo.Guardar(Ruta, _e);
 
+    // Lugares que Dylan fija a mano con /lugar (tienen prioridad sobre la búsqueda automática)
+    public const string RutaLugares = "jefes_lugares.json";
+    public static string? Fijo(string id) =>
+        Archivo.Leer<Dictionary<string, string>>(RutaLugares).TryGetValue(id, out var l) ? l : null;
+
     // Corre solo cuando el bot está prendido todo el tiempo (Cybrancee): revisa cada minuto
     public async Task CorrerAsync(CancellationToken cancelar)
     {
@@ -119,6 +124,7 @@ public class Jefes
         foreach (var j in Calendario)
         {
             if (!DateTimeOffset.TryParse(j.Fecha, out var fecha)) continue;
+            if (Fijo(j.Id) is { } fijo && (!_e.Lugar.TryGetValue(j.Id, out var ya) || ya != fijo)) { _e.Lugar[j.Id] = fijo; Guardar(); }
             var falta = fecha - DateTimeOffset.Now;
 
             // Aviso un día antes, con coordenadas
@@ -217,6 +223,7 @@ public class Jefes
     // Busca el bioma del jefe cerca del spawn (a menos de 3000 bloques) y regresa "x y z"
     private async Task<string?> BuscarAsync(Jefe j)
     {
+        if (Fijo(j.Id) is { } fijo) return fijo;
         var r = new Random();
         string? mejor = null;
         for (int intento = 0; intento < 6 && mejor == null; intento++)

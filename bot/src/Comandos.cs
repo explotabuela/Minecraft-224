@@ -79,6 +79,9 @@ public partial class Comandos
                 Op("principal", "El nombre que se va a quedar", true), Op("otro", "El otro nombre (ej. .Pepe de Bedrock)", true))),
             Admin(Cmd("vincular", "(Solo Dylan) Dice qué usuario de Discord es qué jugador",
                 Op("usuario", "El usuario de Discord", true, tipo: 6), Op("jugador", "Su nombre en Minecraft", true))),
+            Admin(Cmd("lugar", "(Solo Dylan) Fija dónde sale un jefe",
+                Op("jefe", "¿Qué jefe?", true, Opciones(Jefes.Calendario.Select(j => (j.Nombre, j.Id)).ToArray())),
+                Op("x", "X", true, tipo: 4), Op("y", "Y", true, tipo: 4), Op("z", "Z", true, tipo: 4))),
             Cmd("calendario", "Los 8 jefes con su fecha y cuáles ya pasaron"),
             Cmd("mision", "Tus misiones de la semana y cómo vas"),
             Cmd("muertes", "Tus últimas muertes y qué te mató"),
@@ -92,14 +95,14 @@ public partial class Comandos
         try { await _discord.BorrarGlobalesAsync(); } catch (Exception ex) { Console.WriteLine($"[Discord] No se pudieron borrar los globales: {ex.Message}"); }
         foreach (var s in servidores)
             await _discord.RegistrarComandosAsync(s, comandos);
-        Console.WriteLine("[Discord] Comandos listos: /stats /carta /vs /top /liga /jefe /calendario /mision /muertes /diario /tumba /medallas /semana /wrapped /sugerencia /reporte /entrar /unir /vincular");
+        Console.WriteLine("[Discord] Comandos listos: /stats /carta /vs /top /liga /jefe /calendario /mision /muertes /diario /tumba /medallas /semana /wrapped /sugerencia /reporte /entrar /unir /vincular /lugar");
     }
 
     // ---------- Comandos ----------
     private async Task ComandoAsync(JsonElement i)
     {
         var nombre = i.GetProperty("data").GetProperty("name").GetString();
-        var privado = nombre is "wrapped" or "unir" or "vincular" or "muertes" or "diario" or "tumba" or "mision" or "medallas" or "semana" or "sugerencia" or "reporte";
+        var privado = nombre is "lugar" or "wrapped" or "unir" or "vincular" or "muertes" or "diario" or "tumba" or "mision" or "medallas" or "semana" or "sugerencia" or "reporte";
         await _discord.EsperarAsync(i, privado);
         object respuesta;
         try
@@ -115,6 +118,7 @@ public partial class Comandos
                 "wrapped" => await WrappedAsync(i),
                 "entrar" => Entrar(i),
                 "unir" => await UnirAsync(i),
+                "lugar" => LugarCmd(i),
                 "vincular" => Vincular(i),
                 "calendario" => Calendario(),
                 "mision" => await MisionAsync(i),
@@ -385,6 +389,17 @@ public partial class Comandos
     }
 
     // ---------- /unir y /vincular (solo admin) ----------
+    private object LugarCmd(JsonElement i)
+    {
+        if (Discord.UsuarioId(i) != _config.AdminId) return Texto("Solo Dylan puede usar esto 😅");
+        var id = Discord.Opcion(i, "jefe") ?? "";
+        var lugares = Archivo.Leer<Dictionary<string, string>>(Jefes.RutaLugares);
+        lugares[id] = $"{Discord.Opcion(i, "x")} {Discord.Opcion(i, "y")} {Discord.Opcion(i, "z")}";
+        Archivo.Guardar(Jefes.RutaLugares, lugares);
+        var lista = Jefes.Calendario.Select(j => $"{(lugares.TryGetValue(j.Id, out var l) ? "📍" : "🔎")} **{j.Nombre}**: {(l ?? "automático")}");
+        return Texto("Listo, guardado. Así van los jefes:\n" + string.Join("\n", lista));
+    }
+
     private async Task<object> UnirAsync(JsonElement i)
     {
         if (Discord.UsuarioId(i) != _config.AdminId) return Texto("Solo Dylan puede usar esto 😅");

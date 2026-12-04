@@ -26,7 +26,7 @@
     "Multijugador → Agregar servidor → pega la IP": "Multiplayer → Add server → paste the IP", "Multijugador → Agregar servidor → pega la IP.": "Multiplayer → Add server → paste the IP.",
     "(cel, consola, Windows): misma IP, puerto": "(phone, console, Windows): same IP, port", "Unirme al Discord": "Join the Discord", "INAUGURACIÓN EN": "OPENING IN",
     "LA 224 LLEVA": "THE 224 HAS BEEN ON FOR", "DÍAS": "DAYS", "HORAS": "HOURS", "MIN": "MIN", "SEG": "SEC", "Fecha por anunciar": "Date to be announced",
-    "Martes 15 de diciembre, 4:00 pm": "Tuesday, December 15, 4:00 pm", "Desde el 15 de diciembre": "Since December 15",
+    "Sábado 19 de diciembre, 4:00 pm": "Saturday, December 19, 4:00 pm", "Desde el 19 de diciembre": "Since December 19",
     "Revisando server…": "Checking server…", "Server apagado": "Server offline", "Nadie jugando ahorita.": "Nobody playing right now.", "Nadie conectado ahorita": "Nobody online right now",
     "La 224 en números": "The 224 in numbers", "Buscando diamantes…": "Looking for diamonds…", "Contando las muertes por tonto…": "Counting the silly deaths…",
     "Despertando a los creepers…": "Waking up the creepers…", "Revisando quién va primero en la liga…": "Checking who leads the league…", "Acomodando los bloques…": "Placing the blocks…",
