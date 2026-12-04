@@ -160,6 +160,8 @@ else
         await capturas.MensajeAsync(m);
     };
     discord.AlReaccion = capturas.ReaccionAsync;
+    // Salas de voz propias (➕ Crear sala)
+    _ = new Salas(discord);
     var registrar = discord.AlConectar;
     var d = discord;
     discord.AlConectar = async servidores =>

@@ -25,6 +25,8 @@ public class Discord
     public Func<JsonElement, Task>? AlComando;
     public Func<JsonElement, Task>? AlBoton;
     public Func<JsonElement, Task>? AlReaccion;
+    public Func<JsonElement, Task>? AlVoz;
+    public Func<JsonElement, Task>? AlServidor;
     public Func<IEnumerable<string>, Task>? AlConectar;
 
     public Discord(Config config)
@@ -95,7 +97,7 @@ public class Discord
             d = new
             {
                 token = _config.DiscordToken,
-                intents = 1 | 512 | 1024 | 32768,
+                intents = 1 | 128 | 512 | 1024 | 32768,
                 properties = new Dictionary<string, string> { ["os"] = "windows", ["browser"] = "Bot224", ["device"] = "Bot224" },
                 presence = Presencia(),
             },
@@ -181,6 +183,12 @@ public class Discord
                     break;
                 case "MESSAGE_CREATE":
                     if (AlMensaje != null) await AlMensaje(d);
+                    break;
+                case "VOICE_STATE_UPDATE":
+                    if (AlVoz != null) await AlVoz(d);
+                    break;
+                case "GUILD_CREATE":
+                    if (AlServidor != null) await AlServidor(d);
                     break;
                 case "MESSAGE_REACTION_ADD":
                     if (AlReaccion != null) await AlReaccion(d);
