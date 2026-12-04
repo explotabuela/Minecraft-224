@@ -171,8 +171,8 @@
     }));
     return skinsLocales.get(k);
   }
-  // En diciembre (y hasta reyes) todos traen gorrito navideño
-  const gorrito = () => { try { if (localStorage.getItem("m224-ajuste-temporada") === "false") return false; } catch {} const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6); };
+  // En Navidad (23 al 25 de diciembre) todos traen gorrito
+  const gorrito = () => { try { if (localStorage.getItem("m224-ajuste-temporada") === "false") return false; } catch {} const d = new Date(); return d.getMonth() === 11 && d.getDate() >= 23 && d.getDate() <= 25; };
   function ponerGorrito(g, x0, y0, px) {
     const R = "#c62828", r = "#9e1c1c", W = "#f5f5f5";
     const filas = ["..RRRR.W", ".RRRRrRW", "RRRrRRR.", "WWWWWWWW"];

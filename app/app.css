@@ -930,6 +930,11 @@ html:root.alto-contraste{--tenue:color-mix(in srgb,var(--texto) 82%,var(--fondo)
 .banner-temporada .bt-texto{min-width:0}
 .banner-temporada.navidad{background:linear-gradient(110deg,#7a1414,#1f5a2a);border-color:#ffffff22;color:#fff}
 .banner-temporada.ano-nuevo{background:linear-gradient(110deg,#141b3a,#3a1d5a);border-color:#ffffff22;color:#fff}
+.banner-temporada.reyes{background:linear-gradient(110deg,#5a4207,#7a1414);border-color:#ffffff22;color:#fff}
+.banner-temporada.valentin{background:linear-gradient(110deg,#8a1538,#d9467a);border-color:#ffffff22;color:#fff}
+.nieve-pagina.corazones i{width:auto;height:auto;background:none;border-radius:0;color:#ff5c8a;font-size:var(--s);line-height:1;font-style:normal}
+.marca{position:relative}
+.marca[data-fiesta]::after{content:attr(data-fiesta);position:absolute;left:18px;top:-10px;font-size:17px;transform:rotate(14deg);pointer-events:none}
 .banner-temporada.aniversario{background:linear-gradient(110deg,#5a4207,#1f7a35);border-color:#ffffff22;color:#fff}
 .bt-cuenta{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums;font-size:1.1rem}
 .nieve-pagina{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}

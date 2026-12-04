@@ -92,8 +92,8 @@
     const hoy = new Date();
     const mes = hoy.getMonth() + 1, dia = hoy.getDate();
 
-    // 555: del 16 al 26 de diciembre
-    if (mes === 12 && dia >= 16 && dia <= 26) {
+    // 555: del 23 al 25 de diciembre
+    if (mes === 12 && dia >= 23 && dia <= 25) {
       document.body.classList.add("tema-navidad");
       nieve();
     }

@@ -31,9 +31,13 @@
     };
 
     // ---------- Temporada actual ----------
-    const esNavidad = () => AJ.temporada() && (hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6));
-    const esFinDeAno = () => AJ.temporada() && hoy.getMonth() === 11 && hoy.getDate() >= 26;
-    const esAnoNuevo = () => AJ.temporada() && hoy.getMonth() === 0 && hoy.getDate() <= 2;
+    // Fiestas: solo en su día (Navidad 23-25 dic, fin de año 31 dic, año nuevo 1 ene, Reyes 6 ene, San Valentín 14 feb)
+    const mesF = hoy.getMonth(), diaF = hoy.getDate();
+    const esNavidad = () => AJ.temporada() && mesF === 11 && diaF >= 23 && diaF <= 25;
+    const esFinDeAno = () => AJ.temporada() && mesF === 11 && diaF === 31;
+    const esAnoNuevo = () => AJ.temporada() && mesF === 0 && diaF === 1;
+    const esReyes = () => AJ.temporada() && mesF === 0 && diaF === 6;
+    const esValentin = () => AJ.temporada() && mesF === 1 && diaF >= 13 && diaF <= 14;
     const inicioServer = (() => { const f = App.jugadores.map(j => j.primerDia).filter(Boolean).sort()[0]; return f ? new Date(f + "T12:00:00") : null; })();
     const aniversario = (() => {
       if (!inicioServer) return null;
@@ -158,11 +162,18 @@
       const nieve = el("div", { class: "nieve-pagina", "aria-hidden": "true" }, Array.from({ length: 36 }, () => el("i", { style: `--x:${Math.random() * 100}%;--t:${8 + Math.random() * 10}s;--d:${-Math.random() * 18}s;--s:${2 + Math.random() * 4}px` })));
       document.body.append(nieve);
     }
-    if (esNavidad() && hoy.getMonth() === 11) {
-      const wr = window.M224 && window.M224.wrapped;
-      banner("navidad", `<b>Feliz Navidad, 224.</b> El Wrapped de diciembre viene con nieve y música navideña.`,
-        wr ? el("button", { class: "btn juego-btn", type: "button", html: icono("regalo", 16) + "Wrapped de la 224", onclick: () => wr.abrir224(`${hoy.getFullYear()}-12`) }) : null);
+    if (esNavidad()) banner("navidad", `<b>¡Feliz Navidad, 224!</b> Hoy la página trae nieve y todos traen gorrito.`);
+    // Reyes: rosca y coronita
+    if (esReyes()) banner("reyes", `<b>¡Feliz Día de Reyes, 224!</b> Al que le salga el muñeco en la rosca, trae los tamales.`);
+    // San Valentín: corazones cayendo
+    if (esValentin()) {
+      banner("valentin", `<b>¡Feliz San Valentín, 224!</b> Hoy la página anda enamorada.`);
+      if (!reducido) document.body.append(el("div", { class: "nieve-pagina corazones", "aria-hidden": "true" }, Array.from({ length: 26 }, () => el("i", { style: `--x:${Math.random() * 100}%;--t:${9 + Math.random() * 10}s;--d:${-Math.random() * 18}s;--s:${12 + Math.random() * 10}px` }, "❤"))));
     }
+    // Adorno en el logo según la fiesta
+    const adorno = esNavidad() ? "🎄" : esFinDeAno() || esAnoNuevo() ? "🚀" : esReyes() ? "👑" : esValentin() ? "❤️" : "";
+    const marca = document.querySelector(".marca");
+    if (adorno && marca) marca.dataset.fiesta = adorno;
     // Fin de año: cuenta regresiva al año nuevo
     if (esFinDeAno()) {
       const meta = new Date(hoy.getFullYear() + 1, 0, 1, 0, 0, 0);
