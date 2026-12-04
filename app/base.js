@@ -171,12 +171,25 @@
     }));
     return skinsLocales.get(k);
   }
-  // En Navidad (23 al 25 de diciembre) todos traen gorrito
-  const gorrito = () => { try { if (localStorage.getItem("m224-ajuste-temporada") === "false") return false; } catch {} const d = new Date(); return d.getMonth() === 11 && d.getDate() >= 23 && d.getDate() <= 25; };
+  // Adorno de fiesta en las skins: gorrito de Santa (23-25 dic), gorro de fiesta (31 dic y 1 ene), corona (6 ene), corazones (13-14 feb)
+  const gorrito = () => {
+    try { if (localStorage.getItem("m224-ajuste-temporada") === "false") return ""; } catch {}
+    const d = new Date(), m = d.getMonth(), dd = d.getDate();
+    if (m === 11 && dd >= 23 && dd <= 25) return "santa";
+    if ((m === 11 && dd === 31) || (m === 0 && dd === 1)) return "fiesta";
+    if (m === 0 && dd === 6) return "corona";
+    if (m === 1 && dd >= 13 && dd <= 14) return "corazon";
+    return "";
+  };
+  const ADORNOS2D = {
+    santa: { filas: ["..RRRR.W", ".RRRRrRW", "RRRrRRR.", "WWWWWWWW"], col: { R: "#c62828", r: "#9e1c1c", W: "#f5f5f5" }, dy: -1 },
+    fiesta: { filas: ["....Y...", "...PY...", "...YP...", "..PYPY..", "..YPYP.."], col: { Y: "#f5c451", P: "#a33ed6" }, dy: -4 },
+    corona: { filas: ["G.G..G.G", "GGGRGGGG", "GGGGGGGG"], col: { G: "#f5c451", R: "#d33b2c" }, dy: -2 },
+    corazon: { filas: [".PP.PP..", "PPPPPPP.", ".PPPPP..", "..PPP...", "...P...."], col: { P: "#ff4f87" }, dy: -5 },
+  };
   function ponerGorrito(g, x0, y0, px) {
-    const R = "#c62828", r = "#9e1c1c", W = "#f5f5f5";
-    const filas = ["..RRRR.W", ".RRRRrRW", "RRRrRRR.", "WWWWWWWW"];
-    filas.forEach((f, y) => [...f].forEach((ch, x) => { if (ch === ".") return; g.fillStyle = ch === "R" ? R : ch === "r" ? r : W; g.fillRect(x0 + x * px, y0 + (y - 1) * px, px, px); }));
+    const a = ADORNOS2D[gorrito()] || ADORNOS2D.santa;
+    a.filas.forEach((f, y) => [...f].forEach((ch, x) => { if (ch === ".") return; g.fillStyle = a.col[ch]; g.fillRect(x0 + x * px, y0 + (y + a.dy) * px, px, px); }));
   }
   // Skins en 3D (con pelo, gorra y chamarra con volumen); se puede apagar en Ajustes
   const en3D = () => { try { if (localStorage.getItem("m224-ajuste-skins3d") === "false") return false; } catch {} return !!window.Skin3D; };

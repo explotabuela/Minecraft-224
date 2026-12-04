@@ -95,10 +95,34 @@
     return { centro: [x0 + w / 2, y0 + h / 2, z0 + d / 2], cajas };
   }
 
-  // Gorrito navideño hecho de cubitos (para diciembre)
-  function gorrito(yBase, x0 = -4.6, ancho = 9.2) {
-    const blanco = "#f2f2f2", rojo = "#c62828";
+  // Adornos de fiesta hechos de cubitos: gorrito de Santa, gorro de fiesta, corona y corazón
+  function gorrito(yBase, tipo = "santa", x0 = -4.6, ancho = 9.2) {
     const p = (x, y, z, w, h, d, color) => ({ x0: x, x1: x + w, y0: y, y1: y + h, z0: z, z1: z + d, tex: null, color });
+    if (tipo === "fiesta") {
+      const mo = "#a33ed6", am = "#f5c451";
+      return { centro: [0, yBase + 4, 12], cajas: [
+        p(-3, yBase, -3, 6, 2, 6, mo), p(-2.2, yBase + 2, -2.2, 4.4, 2, 4.4, am),
+        p(-1.5, yBase + 4, -1.5, 3, 2, 3, mo), p(-0.8, yBase + 6, -0.8, 1.6, 1.6, 1.6, am),
+        p(-1, yBase + 7.6, -1, 2, 2, 2, "#ff4f87"),
+      ] };
+    }
+    if (tipo === "corona") {
+      const oro = "#f5c451", rojo = "#d33b2c";
+      return { centro: [0, yBase + 2, 12], cajas: [
+        p(-4.4, yBase, -4.4, 8.8, 1.6, 8.8, oro),
+        p(-4.4, yBase + 1.6, -4.4, 1.6, 1.8, 1.6, oro), p(2.8, yBase + 1.6, -4.4, 1.6, 1.8, 1.6, oro),
+        p(-4.4, yBase + 1.6, 2.8, 1.6, 1.8, 1.6, oro), p(2.8, yBase + 1.6, 2.8, 1.6, 1.8, 1.6, oro),
+        p(-0.8, yBase + 1.6, 3.4, 1.6, 2.4, 1.4, oro), p(-0.7, yBase + 0.3, 4.4, 1.4, 1.2, 0.4, rojo),
+      ] };
+    }
+    if (tipo === "corazon") {
+      const ro = "#ff4f87", z = -0.6;
+      const filas = [".XX.XX.", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."];
+      const cajas = [];
+      filas.forEach((f, y) => [...f].forEach((ch, x) => { if (ch === "X") cajas.push(p(-3.5 + x, yBase + 7 - y, z, 1, 1, 1.2, ro)); }));
+      return { centro: [0, yBase + 5, 12], cajas };
+    }
+    const blanco = "#f2f2f2", rojo = "#c62828";
     return { centro: [0, yBase + 3, 12], cajas: [
       p(x0, yBase, x0, ancho, 1.6, ancho, blanco),
       p(-3.6, yBase + 1.6, -3.6, 7.2, 2.4, 7.2, rojo),
@@ -158,7 +182,7 @@
   function cabeza(im, tam = 128, conGorrito = false) {
     const tonos = preparar(im);
     const partes = [parte(-4, 0, -4, 8, 8, 8, [0, 0], [32, 0], 0.5)];
-    if (conGorrito) partes.push(gorrito(8.5));
+    if (conGorrito) partes.push(gorrito(8.5, conGorrito === true ? "santa" : conGorrito));
     return render(tonos, partes, { giro: -30, inclinacion: 17, ancho: tam, alto: tam, margen: 0.03 });
   }
 
@@ -172,7 +196,7 @@
       parte(4, 12, -2, aw, 12, 4, [32, 48], [48, 48], 0.25),       // brazo izquierdo
       parte(-4, 24, -4, 8, 8, 8, [0, 0], [32, 0], 0.5),            // cabeza
     ];
-    if (conGorrito) partes.push(gorrito(32.5));
+    if (conGorrito) partes.push(gorrito(32.5, conGorrito === true ? "santa" : conGorrito));
     // La cabeza siempre va hasta adelante (si no, el cuello se encima mal)
     partes[5].centro = [0, 28, 3];
     return render(tonos, partes, { giro: -28, inclinacion: 12, ancho: Math.round(alto * 0.62), alto, margen: 0.02 });

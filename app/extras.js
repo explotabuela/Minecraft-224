@@ -162,7 +162,7 @@
       const nieve = el("div", { class: "nieve-pagina", "aria-hidden": "true" }, Array.from({ length: 36 }, () => el("i", { style: `--x:${Math.random() * 100}%;--t:${8 + Math.random() * 10}s;--d:${-Math.random() * 18}s;--s:${2 + Math.random() * 4}px` })));
       document.body.append(nieve);
     }
-    if (esNavidad()) banner("navidad", `<b>¡Feliz Navidad, 224!</b> Hoy la página trae nieve y todos traen gorrito.`);
+    if (esNavidad()) banner("navidad", `<b>¡Feliz Navidad, 224!</b> Hoy la página trae nieve y todos traen gorrito de Santa.`);
     // Reyes: rosca y coronita
     if (esReyes()) banner("reyes", `<b>¡Feliz Día de Reyes, 224!</b> Al que le salga el muñeco en la rosca, trae los tamales.`);
     // San Valentín: corazones cayendo
