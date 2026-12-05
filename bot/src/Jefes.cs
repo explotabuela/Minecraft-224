@@ -124,6 +124,8 @@ public class Jefes
         foreach (var j in Calendario)
         {
             if (!DateTimeOffset.TryParse(j.Fecha, out var fecha)) continue;
+            // La final (La Profe) no la invoca el bot: Óscar a las 8 y Dylan arranca el final con /function j:final
+            if (j.Id == "profe") { await FinalAsync(j, fecha); continue; }
             if (Fijo(j.Id) is { } fijo && (!_e.Lugar.TryGetValue(j.Id, out var ya) || ya != fijo)) { _e.Lugar[j.Id] = fijo; Guardar(); }
             var falta = fecha - DateTimeOffset.Now;
 
@@ -190,6 +192,31 @@ public class Jefes
                 Console.WriteLine($"[Jefes] Invocado {j.Id}");
             }
         }
+    }
+
+    private async Task FinalAsync(Jefe j, DateTimeOffset fecha)
+    {
+        var falta = fecha - DateTimeOffset.Now;
+        async Task Una(string clave, Func<Task> accion)
+        {
+            if (_e.Hechos.Contains(clave)) return;
+            _e.Hechos.Add(clave); Guardar();
+            await accion();
+        }
+        if (falta > TimeSpan.Zero && falta <= TimeSpan.FromHours(24))
+            await Una("profe:aviso", () => _avisos.AnunciarAsync("🏆 **MAÑANA: LOS ÓSCAR DE LA 224 Y LA FINAL**",
+                Cartel(j, "A las **8:00 pm** empiezan los Óscar en el teatro del spawn.\nDespués viene el examen final. No falten."),
+                new[] { ("Ver todos los jefes", "#jefes") }));
+        if (falta > TimeSpan.Zero && falta <= TimeSpan.FromMinutes(15))
+            await Una("profe:puertas", async () =>
+            {
+                await _rcon.ComandoAsync("function jefes224:fin/puertas");
+                await _avisos.AnunciarAsync("🎟️ **LAS PUERTAS DEL TEATRO YA ABRIERON**",
+                    new { description = "Bajen al sótano del spawn. En 15 minutos empiezan los Óscar de la 224.", color = 0xF5C451 });
+            });
+        if (falta <= TimeSpan.Zero && falta > TimeSpan.FromHours(-1))
+            await Una("profe:oscar", () => _avisos.AnunciarAsync("🏆 **¡EMPIEZAN LOS ÓSCAR DE LA 224!**",
+                new { description = "Todos al teatro del spawn.", color = 0xF5C451 }));
     }
 
     // Aviso en Discord antes del jefe: a la hora solo la hora, desde los 30 min con coordenadas
