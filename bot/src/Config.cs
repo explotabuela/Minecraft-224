@@ -42,7 +42,7 @@ public class Config
     [JsonPropertyName("puerto_bedrock")] public int PuertoBedrock { get; set; } = 19132;
     [JsonPropertyName("version")] public string Version { get; set; } = "26.3";
     // Cuándo abre el server (con la hora de Sinaloa, -07:00). Para la cuenta regresiva en Discord.
-    [JsonPropertyName("inauguracion")] public string Inauguracion { get; set; } = "2026-12-19T16:00:00-07:00";
+    [JsonPropertyName("inauguracion")] public string Inauguracion { get; set; } = "2026-12-18T20:00:00-07:00";
     // Cuándo se abre el Nether solo (el bot lo abre por RCON y avisa en Discord)
     [JsonPropertyName("apertura_nether")] public string AperturaNether { get; set; } = "2026-12-26T16:00:00-07:00";
     [JsonPropertyName("hora_resumen")] public int HoraResumen { get; set; } = 22;
