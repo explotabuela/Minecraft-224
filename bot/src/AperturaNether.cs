@@ -24,7 +24,7 @@ public class AperturaNether
         var falta = fecha - DateTimeOffset.Now;
         if (falta > TimeSpan.Zero && falta <= TimeSpan.FromHours(24) && !_hechos.Contains("dia"))
         {
-            await _avisos.AnunciarAsync("🔥 **Mañana a las 4:00 pm se abre el Nether.** Vayan preparando su portal.");
+            await _avisos.AnunciarAsync($"🔥 **Mañana a las {Inauguracion.Hora(fecha)} se abre el Nether.** Vayan preparando su portal.");
             Marcar("dia");
         }
         if (falta > TimeSpan.Zero) return;
@@ -46,7 +46,7 @@ public class AperturaNether
                 var falta = fecha - DateTimeOffset.Now;
                 if (falta > TimeSpan.Zero && falta <= TimeSpan.FromHours(24) && !_hechos.Contains("dia"))
                 {
-                    await _avisos.AnunciarAsync("🔥 **Mañana a las 4:00 pm se abre el Nether.** Vayan preparando su portal.");
+                    await _avisos.AnunciarAsync($"🔥 **Mañana a las {Inauguracion.Hora(fecha)} se abre el Nether.** Vayan preparando su portal.");
                     Marcar("dia");
                 }
                 if (falta <= TimeSpan.Zero)

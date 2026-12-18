@@ -31,13 +31,21 @@ public class Inauguracion
     public string Mensaje(string cual)
     {
         var ip = string.IsNullOrWhiteSpace(_config.IpServer) ? "" : $"\nIP: `{_config.IpServer}`";
-        var bedrock = _config.PuertoBedrock > 0 ? $" (Bedrock: misma IP, puerto `{_config.PuertoBedrock}`)" : "";
+        var ipSola = _config.IpServer.Split(':')[0];
+        var bedrock = _config.PuertoBedrock > 0 ? $"\nBedrock: IP `{ipSola}`, puerto `{_config.PuertoBedrock}`" : "";
+        var hora = Fecha is { } f ? Hora(f) : "la hora de siempre";
         return cual switch
         {
-            "dia" => "📅 **¡Mañana abre la 224!** A las 4:00 pm. Si todavía no estás en la whitelist, usa `/entrar` ya.",
+            "dia" => $"📅 **¡Mañana abre la 224!** A las {hora}. Si todavía no estás en la whitelist, usa `/entrar` ya.",
             "hora" => "⏰ **¡Falta 1 hora para que abra la 224!** Vayan prendiendo el Minecraft.",
             _ => $"🎉 **¡YA ABRIÓ LA 224!** Entren ya, la temporada empezó.{ip}{(ip == "" ? "" : bedrock)}\nVersión de Java: **{_config.Version}**. Usa `/ip` si no sabes cómo entrar.",
         };
+    }
+
+    public static string Hora(DateTimeOffset f)
+    {
+        var h = f.Hour % 12 == 0 ? 12 : f.Hour % 12;
+        return $"{h}:{f.Minute:00} {(f.Hour < 12 ? "am" : "pm")}";
     }
 
     public async Task PasoAsync()
