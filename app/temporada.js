@@ -10,7 +10,7 @@
 
   const esperar = fn => { const ir = () => window.App.listo.then(() => setTimeout(() => fn(window.App), 0)); if (window.App) ir(); else addEventListener("DOMContentLoaded", ir); };
 
-  const INICIO = new Date("2026-12-18T20:00:00-07:00");
+  const INICIO = new Date("2026-12-18T18:00:00-07:00");
   const FIN = new Date("2027-02-06T23:59:00-07:00");
   const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   const MC = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
