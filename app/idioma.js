@@ -24,7 +24,7 @@
     "SALÓN 5 · CBTIS 224": "CLASS 5 · CBTIS 224", "El server chill del salón. Survival vanilla en difícil, Java": "The chill server of our class. Vanilla survival on hard, Java",
     ", prendido 24/7.": ", online 24/7.", "IP DEL SERVER": "SERVER IP", "IP del server": "Server IP", "Copiar": "Copy", "IP copiada": "IP copied",
     "Multijugador → Agregar servidor → pega la IP": "Multiplayer → Add server → paste the IP", "Multijugador → Agregar servidor → pega la IP.": "Multiplayer → Add server → paste the IP.",
-    "(cel, consola, Windows): misma IP, puerto": "(phone, console, Windows): same IP, port", "Unirme al Discord": "Join the Discord", "INAUGURACIÓN EN": "OPENING IN",
+    "(cel, consola, Windows): misma IP, puerto": "(phone, console, Windows): same IP, port", "Unirme al Discord": "Join the Discord", "Mapa 3D en vivo": "Live 3D map", "INAUGURACIÓN EN": "OPENING IN",
     "LA 224 LLEVA": "THE 224 HAS BEEN ON FOR", "DÍAS": "DAYS", "HORAS": "HOURS", "MIN": "MIN", "SEG": "SEC", "Fecha por anunciar": "Date to be announced",
     "Viernes 18 de diciembre, 6:00 pm": "Friday, December 18, 6:00 pm", "Desde el 18 de diciembre": "Since December 18",
     "Revisando server…": "Checking server…", "Server apagado": "Server offline", "Nadie jugando ahorita.": "Nobody playing right now.", "Nadie conectado ahorita": "Nobody online right now",
