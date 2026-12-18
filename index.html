@@ -646,7 +646,7 @@ main section+section::before{content:"";position:absolute;top:0;left:0;right:0;h
   <p class="billing"><b>El server vanilla del salón</b><span>Survival en difícil, Java <span id="version">26.3</span> y Bedrock, con 8 jefes, misiones cada semana y el Gulag</span></p>
   <div class="hero-acciones">
     <div class="ip" role="group" aria-label="IP del server">
-      <div class="datos"><small>IP DEL SERVER</small><code id="ip-texto">play.minecraft224.net</code></div>
+      <div class="datos"><small>IP DEL SERVER</small><code id="ip-texto">51.81.198.225:25621</code></div>
       <button class="btn" id="copiar" type="button">Copiar</button>
     </div>
     <div class="cuenta boleto" id="cuenta">
@@ -656,7 +656,7 @@ main section+section::before{content:"";position:absolute;top:0;left:0;right:0;h
   </div>
   <div class="hero-ayuda">
     <p class="ip-ayuda"><b>Java:</b> Multijugador → Agregar servidor → pega la IP</p>
-    <p class="ip-ayuda bedrock"><b>Bedrock:</b> misma IP, puerto <code class="puerto">19132</code></p>
+    <p class="ip-ayuda bedrock"><b>Bedrock:</b> IP 51.81.198.225, puerto <code class="puerto">8008</code></p>
     <a class="btn-discord" id="discord-hero" target="_blank" rel="noopener">Unirme al Discord</a>
   </div>
 </div>
@@ -676,7 +676,7 @@ main section+section::before{content:"";position:absolute;top:0;left:0;right:0;h
       <li><b>Únete al Discord</b><span>Ahí están los avisos, las reglas y el chat del server en vivo.</span><a class="btn-discord chico" id="discord-paso" target="_blank" rel="noopener">Unirme al Discord</a></li>
       <li><b>Pasa tu usuario</b><span>En el Discord usa <code>/entrar</code> (o mándaselo a <b class="v-admin">Dylan</b>): tu usuario de <b>Minecraft Java</b>, tu <b>gamertag de Xbox</b> si juegas en Bedrock, o <b>los dos</b> si juegas en los dos. Escríbelo exacto, con mayúsculas y todo.</span></li>
       <li><b>Espera a que te agreguen</b><span>Te meten a la whitelist y te avisan en el Discord.</span></li>
-      <li><b>Copia la IP y a jugar</b><span><b>Java <span class="v-version">26.3</span>:</b> Multijugador → Agregar servidor → pega la IP.</span><span class="bedrock"><b>Bedrock:</b> Servidores → Agregar servidor → pega la IP y en puerto pon <b class="puerto">19132</b>.</span></li>
+      <li><b>Copia la IP y a jugar</b><span><b>Java <span class="v-version">26.3</span>:</b> Multijugador → Agregar servidor → pega la IP.</span><span class="bedrock"><b>Bedrock:</b> Servidores → Agregar servidor → pon la IP 51.81.198.225 y en puerto pon <b class="puerto">8008</b>.</span></li>
     </ol>
   </section>
 
@@ -899,7 +899,7 @@ main section+section::before{content:"";position:absolute;top:0;left:0;right:0;h
       </details>
       <details class="bedrock">
         <summary>¿Puedo jugar en el celular?</summary>
-        <p>Sí, con Minecraft Bedrock (celular, consola o Windows). Usa la misma IP y en puerto pon <b class="puerto">19132</b>. Tienes que estar en la whitelist con tu gamertag de Xbox.</p>
+        <p>Sí, con Minecraft Bedrock (celular, consola o Windows). Usa la IP 51.81.198.225 (sin el :25621) y en puerto pon <b class="puerto">8008</b>. Tienes que estar en la whitelist con tu gamertag de Xbox.</p>
       </details>
       <details class="bedrock">
         <summary>Juego en PlayStation, Nintendo o celular y no tengo cuenta de Xbox</summary>
@@ -988,7 +988,7 @@ main section+section::before{content:"";position:absolute;top:0;left:0;right:0;h
    ===================================================== */
 const CONFIG = {
   // La IP del server (cuando compren el hosting)
-  ip: "play.minecraft224.net",
+  ip: "51.81.198.225:25621",
 
   // Link de invitación del Discord (que no caduque). Mientras sea null, el botón dice "Link pronto".
   discord: "https://discord.gg/Vx2Cc2TxPU",
@@ -1002,7 +1002,7 @@ const CONFIG = {
 
   // Bedrock (celular, consola, Windows). Pon false para ocultar las instrucciones de Bedrock.
   bedrock: true,
-  puertoBedrock: 19132,
+  puertoBedrock: 8008,
 
   // Versión de Minecraft
   version: "26.3",

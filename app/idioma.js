@@ -37,7 +37,7 @@
     "Minecraft Java": "Minecraft Java username", ", tu": ", your", "gamertag de Xbox": "Xbox gamertag", "si juegas en Bedrock, o": "if you play Bedrock, or",
     "los dos": "both", "si juegas en los dos. Escríbelo exacto, con mayúsculas y todo.": "if you play both. Type it exactly, capitals and all.",
     "Espera a que te agreguen": "Wait to be added", "Te meten a la whitelist y te avisan en el Discord.": "You get whitelisted and they let you know in the Discord.",
-    "Copia la IP y a jugar": "Copy the IP and play", "Servidores → Agregar servidor → pega la IP y en puerto pon": "Servers → Add server → paste the IP and set the port to",
+    "Copia la IP y a jugar": "Copy the IP and play", "Servidores → Agregar servidor → pon la IP 51.81.198.225 y en puerto pon": "Servers → Add server → paste the IP and set the port to",
     // Reglas
     "REGLAS": "RULES", "Los mandamientos de la 224": "The commandments of the 224", "Este es un server chill.": "This is a chill server.",
     "Las bromas se valen": "Pranks are allowed", "Bromas chill de cojones, nomás no te pases de lanza.": "Chill pranks only, just don't go too far.",
@@ -119,7 +119,7 @@
     "en la escuela, antes de que empiecen las vacaciones. Con eso se paga el server para que esté prendido 24/7 los dos meses.": "at school, before the holidays start. That pays for the server to be online 24/7 for the two months.",
     "¿Puedo entrar con Minecraft pirata?": "Can I join with a pirated Minecraft?", "No. Solo cuentas originales: Minecraft Java comprado": "No. Only legit accounts: a bought Minecraft Java",
     ", o Minecraft Bedrock con tu cuenta de Xbox": ", or Minecraft Bedrock with your Xbox account", "¿Puedo jugar en el celular?": "Can I play on my phone?",
-    "Sí, con Minecraft Bedrock (celular, consola o Windows). Usa la misma IP y en puerto pon": "Yes, with Minecraft Bedrock (phone, console or Windows). Use the same IP and set the port to",
+    "Sí, con Minecraft Bedrock (celular, consola o Windows). Usa la IP 51.81.198.225 (sin el :25621) y en puerto pon": "Yes, with Minecraft Bedrock (phone, console or Windows). Use the IP 51.81.198.225 (without :25621) and for the port enter", "__viejo1": "Yes, with Minecraft Bedrock (phone, console or Windows). Use the same IP and set the port to",
     ". Tienes que estar en la whitelist con tu gamertag de Xbox.": ". You need to be whitelisted with your Xbox gamertag.",
     "Juego en PlayStation, Nintendo o celular y no tengo cuenta de Xbox": "I play on PlayStation, Nintendo or phone and don't have an Xbox account",
     "Necesitas una": "You need a", "cuenta de Microsoft": "Microsoft account", "(la de Xbox). Es": "(the Xbox one). It's", "gratis": "free",
