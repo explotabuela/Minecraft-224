@@ -112,13 +112,21 @@ public class Skins
             var previo = De(principal);
             if (previo != null && previo.Textura != "" && previo.Cara != "" && previo.Version >= VersionCuerpo && DateTime.TryParse(previo.Revisado, out var r) && DateTime.Now - r < TimeSpan.FromHours(6)) continue;
             // Primero la cuenta de Java; si no hay, la de Bedrock
-            var nombres = alias.NombresDe(principal).OrderBy(n => n.StartsWith('.') ? 1 : 0);
+            var nombres = alias.NombresDe(principal).OrderBy(n => n.StartsWith('.') ? 1 : 0).ToList();
+            var listo = false;
+            var yaJugo = nombres.Any(n => uuids.ContainsKey(n.ToLower()));
+            // Ultima opcion: si nadie tiene skin propia, se usa la del CBTIS 224 (skin224.png junto a config.json)
+            var respaldo = File.Exists(RutaRespaldo) ? File.ReadAllBytes(RutaRespaldo) : null;
+            for (var intento = 0; intento < 2 && !listo; intento++)
             foreach (var n in nombres)
             {
+                if (listo) break;
                 if (!uuids.TryGetValue(n.ToLower(), out var uuid)) continue;
                 try
                 {
-                    var (png, slim, pngCapa) = await BajarAsync(uuid);
+                    byte[]? png; bool slim; byte[]? pngCapa;
+                    if (intento == 0) (png, slim, pngCapa) = await BajarAsync(uuid);
+                    else { if (respaldo == null || !yaJugo) break; (png, slim, pngCapa) = (respaldo, false, null); UltimaTextura = ""; }
                     if (png == null) continue;
                     var hash = Convert.ToHexString(SHA1.HashData(png))[..10].ToLower();
                     var archivo = $"skins/{Uri.EscapeDataString(principal.ToLower())}.png";
@@ -149,6 +157,8 @@ public class Skins
                     if (previo == null || previo.Hash != hash || previo.Slim != slim || previo.HashCapa != info.HashCapa) hubo = true;
                     _datos[principal] = info;
                     Archivo.Guardar(Ruta, _datos);
+                    if (intento == 1) Console.WriteLine($"[Skins] {principal} no tiene skin propia: uso la del CBTIS 224");
+                    listo = true;
                     break;
                 }
                 catch (Exception ex) { Console.WriteLine($"[Skins] No pude bajar la skin de {principal}: {ex.Message}"); }
@@ -157,6 +167,7 @@ public class Skins
         return hubo;
     }
 
+    private const string RutaRespaldo = "skin224.png";
     private string? UltimaTextura;
     private async Task<(byte[]? Png, bool Slim, byte[]? Capa)> BajarAsync(string uuid)
     {
