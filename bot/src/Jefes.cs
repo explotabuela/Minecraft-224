@@ -321,6 +321,7 @@ public class Jefes
         var dias = (DateTimeOffset.Now - ini).TotalDays;
         if (dias < 0) return;
         var semana = (int)(dias / 7);
+        await _rcon.ComandoAsync($"scoreboard players set #dia j_var {(int)dias}");
         if (semana == _e.Semana) return;
         await _rcon.ComandoAsync($"scoreboard players set #semana j_var {semana}");
         await _rcon.ComandoAsync("function jefes224:mundo/semana");
