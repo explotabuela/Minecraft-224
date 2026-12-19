@@ -315,13 +315,19 @@ public class Jefes
     }
 
     // +5% por semana: semana 0 la primera, 1 la segunda, etc.
+    private int _diaEnviado = -1;
+
     private async Task SemanaAsync()
     {
         if (!DateTimeOffset.TryParse(_config.Inauguracion, out var ini)) return;
         var dias = (DateTimeOffset.Now - ini).TotalDays;
         if (dias < 0) return;
         var semana = (int)(dias / 7);
-        await _rcon.ComandoAsync($"scoreboard players set #dia j_var {(int)dias}");
+        if ((int)dias != _diaEnviado)
+        {
+            await _rcon.ComandoAsync($"scoreboard players set #dia j_var {(int)dias}");
+            _diaEnviado = (int)dias;
+        }
         if (semana == _e.Semana) return;
         await _rcon.ComandoAsync($"scoreboard players set #semana j_var {semana}");
         await _rcon.ComandoAsync("function jefes224:mundo/semana");
