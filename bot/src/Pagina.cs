@@ -135,6 +135,9 @@ public class Pagina
         _ultima = DateTime.Now;
         var mes = DateTime.Now.ToString("yyyy-MM");
 
+        // 0. Apuntar el UUID de los que están conectados (para bajar sus skins)
+        try { await _stats.RegistrarConectadosAsync(); } catch (Exception ex) { Console.WriteLine($"[Skins] No pude ver quién está conectado: {ex.Message}"); }
+
         // 1. Stats de todos (ya juntando Java + Bedrock)
         var todos = await _stats.TodosAsync();
         var totales = todos.ToDictionary(s => s.Nombre, s =>
