@@ -57,6 +57,29 @@ public class Rcon
         return respuestas;
     }
 
+    // Para respuestas largas: Minecraft las parte en pedazos de 4096 bytes.
+    // Manda el comando y luego uno vacío como "marca": junta todo hasta que llega la marca.
+    public async Task<string> ComandoLargoAsync(string comando)
+    {
+        using var tcp = new TcpClient();
+        await tcp.ConnectAsync(_host, _puerto);
+        using var stream = tcp.GetStream();
+        await EnviarAsync(stream, 1, 3, _password);
+        var (idLogin, _, _) = await LeerAsync(stream);
+        if (idLogin == -1) throw new Exception("Contraseña de RCON incorrecta");
+
+        await EnviarAsync(stream, 50, 2, comando);
+        await EnviarAsync(stream, 51, 2, "");
+        var sb = new StringBuilder();
+        for (var vueltas = 0; vueltas < 200; vueltas++)
+        {
+            var (id, _, texto) = await LeerAsync(stream);
+            if (id == 51) break;
+            if (id == 50) sb.Append(texto);
+        }
+        return sb.ToString();
+    }
+
     // Formato del paquete: [largo][id][tipo][texto\0][\0], todo en little-endian
     private static async Task EnviarAsync(NetworkStream stream, int id, int tipo, string texto)
     {

@@ -208,12 +208,19 @@ public class Stats
         List<string> nombres;
         try
         {
-            var lista = (await _rcon.VariosAsync(new[] { "scoreboard players list" }))[0];
-            var m = RegexLista.Match(lista);
-            if (!m.Success) return new List<De>();
-            nombres = m.Groups[1].Value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
-                .Where(n => Alias.RegexNombre.IsMatch(n) && (reales.Count == 0 || reales.ContainsKey(n.ToLower())))
-                .ToList();
+            var lista = await _rcon.ComandoLargoAsync("scoreboard players list");
+            var m = RegexLista.Match(lista.Replace("\n", " "));
+            nombres = m.Success
+                ? m.Groups[1].Value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+                    .Where(n => Alias.RegexNombre.IsMatch(n) && (reales.Count == 0 || reales.ContainsKey(n.ToLower())))
+                    .ToList()
+                : new List<string>();
+            // Por si la lista llega cortada: los que ya conocemos siempre cuentan
+            lock (_candado)
+                foreach (var c in _cache.Keys)
+                    if (!nombres.Contains(c, StringComparer.OrdinalIgnoreCase) && (reales.Count == 0 || reales.ContainsKey(c.ToLower())))
+                        nombres.Add(c);
+            if (nombres.Count == 0) return new List<De>();
         }
         catch (Exception ex)
         {
