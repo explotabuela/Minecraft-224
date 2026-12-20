@@ -100,11 +100,13 @@ public class Stats
                 foreach (var e in doc.RootElement.EnumerateArray())
                     if (e.TryGetProperty("name", out var n) && n.GetString() is { } nombre && e.TryGetProperty("uuid", out var u) && u.GetString() is { } id)
                         lista.Add((nombre, id));
-                return lista;
             }
         }
         catch { }
-        foreach (var kv in Archivo.Leer<Dictionary<string, string>>(RutaConocidos)) lista.Add((kv.Key, kv.Value));
+        // Siempre se suman los vistos por RCON (el usercache puede estar viejo o vacío)
+        var ya = new HashSet<string>(lista.Select(x => x.Item1), StringComparer.OrdinalIgnoreCase);
+        foreach (var kv in Archivo.Leer<Dictionary<string, string>>(RutaConocidos))
+            if (ya.Add(kv.Key)) lista.Add((kv.Key, kv.Value));
         return lista;
     }
 
