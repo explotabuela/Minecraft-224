@@ -17,7 +17,7 @@
     const enLinea = () => new Map(((D.presencia && D.presencia.enLinea) || []).map(x => [x.nombre.toLowerCase(), x.desde]));
     const promedio = k => js.reduce((s, j) => s + (Number(j[k]) || 0), 0) / Math.max(1, js.length);
     const lugarEn = (n, k, menos = false) => 1 + js.filter(j => menos ? (j[k] || 0) < (App.jugador(n)[k] || 0) : (j[k] || 0) > (App.jugador(n)[k] || 0)).length;
-    const COLOR_RANGO = { Leyenda: "#f5c451", Veterano: "#c9d1d9", Aventurero: "#ffc94d", Novato: "#8a8f98" };
+    const COLOR_RANGO = { Leyenda: "#f5c451", Maestro: "#c77dff", "Élite": "#4da3ff", Veterano: "#c9d1d9", Aventurero: "#5fd068", Novato: "#8a8f98" };
     const medallasDe = j => (j.medallas || []).filter(m => !m.unica).reduce((s, m) => s + (m.nivel || 0), 0);
 
     // Metas "de veterano": las barras se llenan contra esto (o contra el mejor, si alguien ya lo pasó).

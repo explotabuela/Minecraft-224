@@ -34,6 +34,8 @@ public class Pagina
     private readonly Dictionary<string, string> _xray = Archivo.Leer<Dictionary<string, string>>(RutaXray);
     private int _revisandoSkins;
     public event Func<string, List<Liga.Fila>, Task>? CampeonNuevo;
+    public Func<string, Task<string>>? Rcon { get; set; }
+    private readonly Dictionary<string, int> _rangoEnviado = new();
 
     public class Jugador
     {
@@ -99,7 +101,11 @@ public class Pagina
     // Nivel n necesita 50·n·(n-1) de XP: 2→100, 5→1000, 10→4500, 25→30000
     public static int NivelDe(int xp) => (int)Math.Floor((1 + Math.Sqrt(1 + 4 * xp / 50.0)) / 2);
     public static int XpPara(int nivel) => 50 * nivel * (nivel - 1);
-    public static string RangoDe(int nivel) => nivel >= 50 ? "Leyenda" : nivel >= 25 ? "Veterano" : nivel >= 10 ? "Aventurero" : "Novato";
+    // Rangos de temporada: cada uno cuesta 10,000 XP más que el anterior
+    public static readonly string[] Rangos = { "Novato", "Aventurero", "Veterano", "Élite", "Maestro", "Leyenda" };
+    public const int XpPorRango = 10000;
+    public static int RangoNum(int xp) => Math.Clamp(xp / XpPorRango, 0, Rangos.Length - 1);
+    public static string RangoDe(int xp) => Rangos[RangoNum(xp)];
 
     private static string ClaseDe(Stats.De s, List<Stats.De> todos)
     {
@@ -224,10 +230,25 @@ public class Pagina
             {
                 Nombre = s.Nombre, S = s, Racha = r?.Racha ?? 0, MejorRacha = r?.Mejor ?? 0,
                 Mensajes = _wrapped.MensajesTotales(s.Nombre), Dias = dias, Xp = xp, Nivel = nivel,
-                XpNivel = XpPara(nivel), XpSiguiente = XpPara(nivel + 1), Rango = RangoDe(nivel),
+                XpNivel = XpPara(nivel), XpSiguiente = XpPara(nivel + 1), Rango = RangoDe(xp),
                 Clase = ClaseDe(s, todos), Medallas = meds,
             };
         }).OrderByDescending(j => j.Xp).ToList();
+
+        // Rango de cada quien al server (para el título en el chat y en el Tab)
+        if (Rcon != null)
+        {
+            foreach (var j in jugadores)
+            {
+                var n = RangoNum(j.Xp);
+                foreach (var nombre in _alias.NombresDe(j.Nombre).Append(j.Nombre).Distinct())
+                {
+                    if (_rangoEnviado.TryGetValue(nombre, out var ya) && ya == n) continue;
+                    try { await Rcon($"scoreboard players set {nombre} j_rango {n}"); _rangoEnviado[nombre] = n; }
+                    catch (Exception ex) { Console.WriteLine($"[Rango] No pude mandar el rango de {nombre}: {ex.Message}"); }
+                }
+            }
+        }
 
         // Lo de la semana (para /top semana)
         var hace7 = _historial.Hace(7) ?? new();

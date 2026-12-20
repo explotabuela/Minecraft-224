@@ -47,6 +47,7 @@ var ranking = new Ranking(config, stats, avisos);
 var pagina = new Pagina(config, stats, rachas, wrapped, historial, liga, medallas, presencia, avisos, github, alias);
 pagina.SkinsReales = new Skins(stats, github);
 pagina.MundoMc = new Mundo(config, alias);
+pagina.Rcon = rcon.ComandoAsync;
 var resumen = new Resumen(config, stats, avisos);
 var vigilante = new Vigilante(rcon, webhook);
 Discord? discord = null;

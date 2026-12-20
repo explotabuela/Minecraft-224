@@ -65,7 +65,7 @@
     "Herobrine no está en la whitelist… todavía.": "Herobrine isn't on the whitelist… yet.", "Ese jugador no está en la 224": "That player isn't in the 224",
     "Ver perfil": "View profile", "Perfil del jugador": "Player profile", "Modo cine": "Cinema mode", "Compartir": "Share", "Imagen": "Image", "Presentar": "Present",
     "Video": "Video", "Copiar link": "Copy link", "Link copiado": "Link copied", "Resumen": "Summary", "Medallas": "Medals", "Gráficas": "Charts",
-    "Novato": "Rookie", "Aventurero": "Adventurer", "Veterano": "Veteran", "Leyenda": "Legend", "Minero": "Miner", "Guerrero": "Warrior", "Explorador": "Explorer", "Viciado": "Addict",
+    "Novato": "Rookie", "Aventurero": "Adventurer", "Veterano": "Veteran", "Élite": "Elite", "Maestro": "Master", "Leyenda": "Legend", "Minero": "Miner", "Guerrero": "Warrior", "Explorador": "Explorer", "Viciado": "Addict",
     "Jugando ahorita": "Playing now", "Sin ganar": "Not earned", "Bronce": "Bronze", "Plata": "Silver", "Oro": "Gold", "Diamante": "Diamond", "Especial": "Special",
     "Bloqueada": "Locked", "Única": "Unique", "Pícale a una medalla para ver cómo se gana.": "Tap a medal to see how to earn it.", "Su medalla más rara": "Their rarest medal",
     "Nadie más la tiene": "Nobody else has it", "Todavía no la tiene.": "Doesn't have it yet.", "Nadie la tiene todavía.": "Nobody has it yet.",
