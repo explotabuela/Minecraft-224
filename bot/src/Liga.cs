@@ -37,7 +37,7 @@ public class Liga
 
     // Cuánto vale cada cosa
     // Balance: cuesta más subir. Morirse duele de verdad y el netherrack no cuenta como bloque minado (lo resta el datapack).
-    public const int PorHora = 6, BloquesPorPunto = 100, PorDiamante = 5, PorNetherita = 25, MobsPorPunto = 5, MetrosPorPunto = 500, PorDia = 5, PorMuerte = 20;
+    public const int PorHora = 6, BloquesPorPunto = 100, PorDiamante = 2, PorNetherita = 25, MobsPorPunto = 5, MetrosPorPunto = 500, PorDia = 5, PorMuerte = 20;
 
     public Liga()
     {
