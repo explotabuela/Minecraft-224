@@ -468,7 +468,8 @@
     const D = M.datos || {};
     App.M = M;
     App.D = D;
-    App.jugadores = (M.CONFIG.jugadores || []).map(j => ({ medallas: [], ...j }));
+    // Los de Bedrock que todavía no tienen skin subida usan la del CBTIS 224 (en vez de Steve)
+    App.jugadores = (M.CONFIG.jugadores || []).map(j => ({ medallas: [], ...j, skin: j.skin || (String(j.nombre).startsWith(".") ? "skins/_cbtis224.png" : j.skin) }));
     App.porNombre = new Map(App.jugadores.map(j => [j.nombre.toLowerCase(), j]));
     App.jugador = n => App.porNombre.get(String(n).toLowerCase());
     App.mesActual = (D.liga && D.liga.mes) || mesDe();
