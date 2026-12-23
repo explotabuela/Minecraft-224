@@ -2,9 +2,26 @@
   {
     "Jefe": "bruja",
     "Nombre": "La Bruja del Pantano",
-    "Fecha": "2026-12-22T20:06:53.0525063-07:00",
+    "Fecha": "2026-12-22T20:46:57.7869286-07:00",
     "Minutos": 5,
     "Segundos": 31,
-    "Dano": []
+    "Dano": [
+      {
+        "Jugador": "explotabuela",
+        "Dano": 658
+      },
+      {
+        "Jugador": ".HyperRook409310",
+        "Dano": 187
+      },
+      {
+        "Jugador": "WIX1008",
+        "Dano": 168
+      },
+      {
+        "Jugador": "sr_BENHACHE",
+        "Dano": 120
+      }
+    ]
   }
 ]
