@@ -11,7 +11,11 @@ public class Stats
     private readonly Rcon _rcon;
     private readonly Alias _alias;
 
-    public static readonly string[] Objetivos = { "muertes", "horas", "minutos", "minado", "metros", "kills", "record_min", "diamantes", "netherita" };
+    public static readonly string[] Objetivos = { "muertes", "horas", "minutos", "minado", "metros", "kills", "record_min", "diamantes", "netherita",
+        "j_gano_bruja", "j_gano_muneco", "j_gano_viejo", "j_gano_reina", "j_gano_rey", "j_gano_guardian", "j_gano_ultimo",
+        "j_top_bruja", "j_top_muneco", "j_top_viejo", "j_top_reina", "j_top_rey", "j_top_guardian", "j_top_ultimo" };
+    // Jefes en el mismo orden que los objetivos de arriba (para los títulos)
+    public static readonly string[] Jefes = { "bruja", "muneco", "viejo", "reina", "rey", "guardian", "ultimo" };
     private static readonly Regex RegexValor = new(@"has (-?\d+)");
     private static readonly Regex RegexLista = new(@"tracked entit[^:]*: (.+)$");
 
@@ -60,11 +64,14 @@ public class Stats
         public int Record { get; set; }       // récord sin morir, en minutos
         public int Diamantes { get; set; }
         public int Netherita { get; set; }    // ancient debris minado
+        public int Gano { get; set; }         // bit por jefe al que le pegó y ganó
+        public int Top { get; set; }          // bit por jefe donde fue el #1 en daño
 
         public void Sumar(De o)
         {
             Muertes += o.Muertes; Minutos += o.Minutos; Minado += o.Minado; Metros += o.Metros;
             Mobs += o.Mobs; Diamantes += o.Diamantes; Netherita += o.Netherita; Record = Math.Max(Record, o.Record);
+            Gano |= o.Gano; Top |= o.Top;
         }
 
         public Dictionary<string, int> ComoDiccionario() => new()
@@ -189,6 +196,7 @@ public class Stats
             {
                 Nombre = nombres[i], Muertes = V(0), Minutos = V(1) * 60 + V(2), Minado = V(3),
                 Metros = V(4), Mobs = V(5), Record = V(6), Diamantes = V(7), Netherita = V(8),
+                Gano = Bits(V, 9), Top = Bits(V, 16),
             });
         }
         Recordar(lista);
@@ -196,10 +204,17 @@ public class Stats
         return lista;
     }
 
+    private static int Bits(Func<int, int> v, int desde)
+    {
+        var b = 0;
+        for (var k = 0; k < Jefes.Length; k++) if (v(desde + k) > 0) b |= 1 << k;
+        return b;
+    }
+
     private static De Copiar(De c) => new()
     {
         Nombre = c.Nombre, Muertes = c.Muertes, Minutos = c.Minutos, Minado = c.Minado, Metros = c.Metros,
-        Mobs = c.Mobs, Record = c.Record, Diamantes = c.Diamantes, Netherita = c.Netherita,
+        Mobs = c.Mobs, Record = c.Record, Diamantes = c.Diamantes, Netherita = c.Netherita, Gano = c.Gano, Top = c.Top,
     };
 
     // Stats de todos los jugadores reales, ya juntando sus nombres

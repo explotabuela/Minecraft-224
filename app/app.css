@@ -1032,3 +1032,9 @@ canvas.skin3d{touch-action:pan-y}
 .pe .creditos-rollo{animation:rodar var(--dur) linear .4s both}
 .pe-barra{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff22}
 .pe-barra::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:#f5c451;transition:width .4s}
+
+/* Títulos por jefes en el perfil */
+.perfil-titulos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; }
+.chip-titulo { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255, 201, 77, .10); border: 1px solid rgba(255, 201, 77, .35); color: #ffd66b; }
+.chip-titulo.t-top { background: rgba(199, 125, 255, .14); border-color: rgba(199, 125, 255, .5); color: #e0b8ff; }
+.chip-titulo.t-todos { background: linear-gradient(90deg, rgba(245, 196, 81, .25), rgba(77, 163, 255, .25)); border-color: #f5c451; color: #fff; }

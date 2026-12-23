@@ -147,6 +147,8 @@
             el("span", { class: "chip-clase", text: j.clase || "Novato" }),
             desde ? el("span", { class: "chip-vivo", html: `<span class="punto"></span>Jugando ahorita` }) : ultimaVez ? el("span", { class: "chip-visto", text: "Visto " + hace(ultimaVez) }) : null),
           el("h2", { class: "perfil-nombre", text: j.nombre }),
+          (j.titulos || []).length ? el("div", { class: "perfil-titulos" }, (j.titulos || []).map(t =>
+            el("span", { class: `chip-titulo t-${t.tipo}`, title: t.tipo === "top" ? "#1 en daño contra este jefe" : t.tipo === "todos" ? "Le ganó a los 7 jefes" : "Le ganó a este jefe", text: (t.tipo === "top" ? "👑 " : t.tipo === "todos" ? "⭐ " : "🏆 ") + t.nombre }))) : null,
           cuentasDe(j),
           el("div", { class: "perfil-nivel" },
             el("div", { class: "perfil-nivel-num", html: `<small>NIVEL</small><b>${num(j.nivel || 1)}</b>` }),

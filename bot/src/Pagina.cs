@@ -57,6 +57,20 @@ public class Pagina
 
     public Medallas Meds => _medallas;
 
+    // Títulos por jefes: "Vencedor" a todos los que ganaron, "Azote" al #1 en daño, "Cazajefes" por los 7
+    private static readonly string[] NombreJefe = { "la Bruja", "el Muñeco", "el Año Viejo", "la Reina", "el Rey", "el Guardián", "El Último" };
+    public static List<object> Titulos(Stats.De s)
+    {
+        var l = new List<object>();
+        for (var k = 0; k < Stats.Jefes.Length; k++)
+        {
+            if ((s.Top & (1 << k)) != 0) l.Add(new { id = "azote_" + Stats.Jefes[k], nombre = "Azote de " + NombreJefe[k], tipo = "top" });
+            else if ((s.Gano & (1 << k)) != 0) l.Add(new { id = "vencedor_" + Stats.Jefes[k], nombre = "Vencedor de " + NombreJefe[k], tipo = "gano" });
+        }
+        if (s.Gano == (1 << Stats.Jefes.Length) - 1) l.Insert(0, new { id = "cazajefes", nombre = "Cazajefes de la 224", tipo = "todos" });
+        return l;
+    }
+
     public class Foto
     {
         public DateTime Fecha { get; set; }
@@ -299,6 +313,7 @@ public class Pagina
                 capturas = conteoCapturas.GetValueOrDefault(j.Nombre),
                 otrosNombres = _alias.NombresDe(j.Nombre).Skip(1).ToList(),
                 medallas = _medallas.ParaPagina(j.Nombre, valores.GetValueOrDefault(j.Nombre) ?? new()),
+                titulos = Titulos(j.S),
             }).ToList(),
             semana,
             liga = new
