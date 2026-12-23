@@ -9,6 +9,7 @@ public class Ficha
 {
     private const string Ruta = "fichas.json";
     private static readonly Regex RegexScore = new(@"has (-?\d+)");
+    private static readonly Regex RegexTodos = new(@"tracked entit[^:]*: (.+)$");
     private static readonly Regex RegexLista = new(@"online:?\s*(.*)$", RegexOptions.Singleline);
 
     private readonly Config _config;
@@ -58,11 +59,14 @@ public class Ficha
         var min = await ScoreAsync("#ficha_min", "j_var");
         var sg = await ScoreAsync("#ficha_sg", "j_var");
 
-        var lista = await _rcon.ComandoAsync("list");
-        var m = RegexLista.Match(lista);
+        // Todos los que tienen puntaje (aunque ya se hayan desconectado), no solo los conectados
+        var lista = await _rcon.ComandoLargoAsync("scoreboard players list");
+        var m = RegexTodos.Match(lista.Replace("\n", " "));
         var nombres = m.Success
             ? m.Groups[1].Value.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Where(x => Alias.RegexNombre.IsMatch(x)).Distinct().ToArray()
             : Array.Empty<string>();
+        Console.WriteLine($"[Ficha] Revisando daño de {nombres.Length} jugadores");
 
         var dano = new List<Linea>();
         foreach (var jug in nombres)
@@ -71,7 +75,7 @@ public class Ficha
             var d = await ScoreAsync(jug, "j_dano");
             if (d > 0) dano.Add(new Linea(_alias.Principal(jug), d));
         }
-        dano = dano.OrderByDescending(x => x.Dano).ToList();
+        dano = dano.GroupBy(x => x.Jugador).Select(g => new Linea(g.Key, g.Sum(y => y.Dano))).OrderByDescending(x => x.Dano).ToList();
 
         var una = new Una(jefe.Id, jefe.Nombre, DateTimeOffset.Now.ToString("o"), min, sg, dano);
         _fichas.RemoveAll(f => f.Jefe == jefe.Id);
