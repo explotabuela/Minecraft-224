@@ -164,7 +164,7 @@
             el("button", { class: "boton-icono", type: "button", html: icono("video") + "Video", onclick: () => videoCarta(j) }),
             el("button", { class: "boton-icono", type: "button", html: icono("copiar") + "Copiar link", onclick: () => copiarLink(urlPerfil(j.nombre)) }))));
 
-      const PEST = [["resumen", "Resumen"], ["medallas", "Medallas"], ["historia", "Historia"], ["liga", "Liga"], ["graficas", "Gráficas"], ["wrapped", "Wrapped"]];
+      const PEST = [["resumen", "Resumen"], ["medallas", "Medallas"], ["misiones", "Misiones"], ["historia", "Historia"], ["liga", "Liga"], ["graficas", "Gráficas"], ["wrapped", "Wrapped"]];
       const pestanas = el("div", { class: "pestanas-app perfil-pestanas", role: "tablist" }, PEST.map(([k, t]) => el("button", { role: "tab", type: "button", "data-k": k, text: t })));
       const panel = el("div", { class: "perfil-panel", role: "tabpanel" });
       const cont = el("div", { class: "perfil" }, cabeza, pestanas, panel);
@@ -174,7 +174,7 @@
       } });
       skin3d(escena, j.nombre, { ancho: 240, alto: 300 }).then(v => { visor = v; });
 
-      const vistas = { resumen, medallas, historia, liga, graficas, wrapped };
+      const vistas = { resumen, medallas, misiones: jj => App.vistaMisiones ? App.vistaMisiones(jj) : el("p", { text: "Cargando…" }), historia, liga, graficas, wrapped };
       function ir(k) {
         pestanas.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.k === k)));
         App.transicion(() => { panel.innerHTML = ""; panel.append(vistas[k](j)); App.contarAlVer(panel); });
