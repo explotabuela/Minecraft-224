@@ -314,6 +314,13 @@ public class Pagina
                 otrosNombres = _alias.NombresDe(j.Nombre).Skip(1).ToList(),
                 medallas = _medallas.ParaPagina(j.Nombre, valores.GetValueOrDefault(j.Nombre) ?? new()),
                 titulos = Titulos(j.S),
+                misiones = new
+                {
+                    diarias = j.S.MisDiarias,
+                    semanales = j.S.MisSemanales,
+                    dias = Enumerable.Range(0, 60).Where(d => (j.S.DiasMask & (1L << d)) != 0).ToList(),
+                    semanas = Enumerable.Range(0, 30).Where(w => (j.S.SemanasMask & (1 << w)) != 0).ToList(),
+                },
             }).ToList(),
             semana,
             liga = new
