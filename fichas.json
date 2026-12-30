@@ -23,5 +23,26 @@
         "Dano": 120
       }
     ]
+  },
+  {
+    "Jefe": "muneco",
+    "Nombre": "El Mu\u00F1eco de Nieve Maldito",
+    "Fecha": "2026-12-29T20:12:00.7198814-07:00",
+    "Minutos": 10,
+    "Segundos": 58,
+    "Dano": [
+      {
+        "Jugador": "Nor1ega3",
+        "Dano": 262
+      },
+      {
+        "Jugador": "explotabuela",
+        "Dano": 200
+      },
+      {
+        "Jugador": "sr_BENHACHE",
+        "Dano": 39
+      }
+    ]
   }
 ]
