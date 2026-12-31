@@ -60,23 +60,5 @@
     };
     const tarjeta = (t, v, s) => el("div", { class: "d-tarjeta" }, el("small", { text: t }), el("b", { text: v }), el("span", { text: s }));
 
-    // ---------- Tabla en la sección de misiones ----------
-    const caja = document.getElementById("misiones");
-    if (!caja) return;
-    const lista = App.jugadores
-      .map(j => ({ j, e: estado(j) }))
-      .filter(x => x.e.completos > 0 || x.e.diarias > 0)
-      .sort((a, b) => b.e.completos - a.e.completos || b.e.diarias - a.e.diarias || a.j.nombre.localeCompare(b.j.nombre));
-    const h = hoy();
-    const bloque = el("div", { class: "d-tabla" },
-      el("h3", { text: "Diarias de la temporada" }),
-      el("p", { class: "d-sub", text: `Días con las 3 diarias desde el ${fechaDe(DESDE)}. ⭐ = no le ha faltado ninguno. Al final, el que haga más se lleva su premio en los Óscars.` }),
-      lista.length
-        ? el("ol", { class: "d-filas" }, lista.map(({ j, e }) => el("li", { onclick: () => App.abrirPerfil && App.abrirPerfil(j.nombre) },
-            el("span", { class: "d-nom", text: (e.perfecto ? "⭐ " : "") + j.nombre }),
-            el("span", { class: "d-num", text: `${e.completos}/${e.posibles}` }),
-            el("span", { class: "d-falta", text: e.faltan.length ? `Le faltó ${e.faltan.length === 1 ? "el " + fechaDe(e.faltan[0]) : e.faltan.length + " días"}` : e.hoyListo ? "Hoy ya" : "Va perfecto" }))))
-        : el("p", { class: "d-vacio", text: h < DESDE ? "Empieza a contar el " + fechaDe(DESDE) + "." : "Todavía nadie completa las 3 de un día. ¡Sé el primero!" }));
-    (caja.querySelector(".misiones") || caja).after(bloque);
   });
 })();
