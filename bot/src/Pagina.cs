@@ -314,6 +314,9 @@ public class Pagina
                 otrosNombres = _alias.NombresDe(j.Nombre).Skip(1).ToList(),
                 medallas = _medallas.ParaPagina(j.Nombre, valores.GetValueOrDefault(j.Nombre) ?? new()),
                 titulos = Titulos(j.S),
+                mascota = j.S.Mascota,
+                bestiario = j.S.Bestiario,
+                cazador = j.S.Cazador,
                 misiones = new
                 {
                     diarias = j.S.MisDiarias,

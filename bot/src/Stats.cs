@@ -14,7 +14,8 @@ public class Stats
     public static readonly string[] Objetivos = { "muertes", "horas", "minutos", "minado", "metros", "kills", "record_min", "diamantes", "netherita",
         "j_gano_bruja", "j_gano_muneco", "j_gano_viejo", "j_gano_reina", "j_gano_rey", "j_gano_guardian", "j_gano_ultimo",
         "j_top_bruja", "j_top_muneco", "j_top_viejo", "j_top_reina", "j_top_rey", "j_top_guardian", "j_top_ultimo",
-        "j_dh1", "j_dh2", "j_dmis", "j_wmis", "j_wh" };
+        "j_dh1", "j_dh2", "j_dmis", "j_wmis", "j_wh",
+        "j_mascmax", "j_besn", "j_clv" };
     // Jefes en el mismo orden que los objetivos de arriba (para los títulos)
     public static readonly string[] Jefes = { "bruja", "muneco", "viejo", "reina", "rey", "guardian", "ultimo" };
     private static readonly Regex RegexValor = new(@"has (-?\d+)");
@@ -71,6 +72,9 @@ public class Stats
         public int MisDiarias { get; set; }   // misiones diarias completadas
         public int MisSemanales { get; set; } // misiones semanales completadas
         public int SemanasMask { get; set; }  // bit por semana con las 4 semanales hechas
+        public int Mascota { get; set; }      // nivel de su mejor mascota
+        public int Bestiario { get; set; }    // entradas desbloqueadas del bestiario
+        public int Cazador { get; set; }      // nivel de cazador
 
         public void Sumar(De o)
         {
@@ -78,6 +82,7 @@ public class Stats
             Mobs += o.Mobs; Diamantes += o.Diamantes; Netherita += o.Netherita; Record = Math.Max(Record, o.Record);
             Gano |= o.Gano; Top |= o.Top;
             DiasMask |= o.DiasMask; SemanasMask |= o.SemanasMask; MisDiarias += o.MisDiarias; MisSemanales += o.MisSemanales;
+            Mascota = Math.Max(Mascota, o.Mascota); Bestiario = Math.Max(Bestiario, o.Bestiario); Cazador = Math.Max(Cazador, o.Cazador);
         }
 
         public Dictionary<string, int> ComoDiccionario() => new()
@@ -204,6 +209,7 @@ public class Stats
                 Metros = V(4), Mobs = V(5), Record = V(6), Diamantes = V(7), Netherita = V(8),
                 Gano = Bits(V, 9), Top = Bits(V, 16),
                 DiasMask = (uint)V(23) | ((long)(uint)V(24) << 30), MisDiarias = V(25), MisSemanales = V(26), SemanasMask = V(27),
+                Mascota = V(28), Bestiario = V(29), Cazador = V(30),
             });
         }
         Recordar(lista);
@@ -223,6 +229,7 @@ public class Stats
         Nombre = c.Nombre, Muertes = c.Muertes, Minutos = c.Minutos, Minado = c.Minado, Metros = c.Metros,
         Mobs = c.Mobs, Record = c.Record, Diamantes = c.Diamantes, Netherita = c.Netherita, Gano = c.Gano, Top = c.Top,
         DiasMask = c.DiasMask, MisDiarias = c.MisDiarias, MisSemanales = c.MisSemanales, SemanasMask = c.SemanasMask,
+        Mascota = c.Mascota, Bestiario = c.Bestiario, Cazador = c.Cazador,
     };
 
     // Stats de todos los jugadores reales, ya juntando sus nombres

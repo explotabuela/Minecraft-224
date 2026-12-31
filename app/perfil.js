@@ -149,6 +149,10 @@
           el("h2", { class: "perfil-nombre", text: j.nombre }),
           (j.titulos || []).length ? el("div", { class: "perfil-titulos" }, (j.titulos || []).map(t =>
             el("span", { class: `chip-titulo t-${t.tipo}`, title: t.tipo === "top" ? "#1 en daño contra este jefe" : t.tipo === "todos" ? "Le ganó a los 7 jefes" : "Le ganó a este jefe", text: (t.tipo === "top" ? "👑 " : t.tipo === "todos" ? "⭐ " : "🏆 ") + t.nombre }))) : null,
+          (j.mascota || j.bestiario || j.cazador) ? el("div", { class: "perfil-titulos" },
+            j.mascota ? el("span", { class: "chip-titulo t-ganador", title: "Nivel de su mejor mascota", text: "🐾 Mascota ⭐" + j.mascota }) : null,
+            j.bestiario ? el("span", { class: "chip-titulo t-ganador", title: "Monstruos desbloqueados en el bestiario", text: "📖 Bestiario " + j.bestiario + "/65" }) : null,
+            j.cazador ? el("span", { class: "chip-titulo t-ganador", title: "Nivel de cazador", text: "🏹 Cazador nivel " + j.cazador }) : null) : null,
           cuentasDe(j),
           el("div", { class: "perfil-nivel" },
             el("div", { class: "perfil-nivel-num", html: `<small>NIVEL</small><b>${num(j.nivel || 1)}</b>` }),
