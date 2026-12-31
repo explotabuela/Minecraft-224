@@ -61,6 +61,7 @@ async Task Unir(string principal, string otro)
     historial.Renombrar(otro, principal);
     wrapped.Renombrar(otro, principal);
     rachas.Renombrar(otro, principal);
+    pagina.DiasJugados.Renombrar(otro, principal);
     medallas.Renombrar(otro, principal);
     liga.Renombrar(otro, principal);
     vinculos.Renombrar(otro, principal);

@@ -196,7 +196,7 @@ public partial class Comandos
         var (nombre, error) = Jugador(i, "jugador");
         if (nombre == null) return Texto(error!);
         var s = await _stats.LeerAsync(nombre);
-        var racha = _rachas.De(nombre);
+        var racha = _pagina.DiasJugados.Racha(nombre);
         var f = DeFoto(nombre);
         object Campo(string n, string v) => new { name = n, value = v, inline = true };
         return Embed(new
@@ -215,7 +215,7 @@ public partial class Comandos
                 Campo("💎 Diamantes", Stats.Num(s.Diamantes)),
                 Campo("🟫 Netherita", Stats.Num(s.Netherita)),
                 Campo("🛡️ Récord sin morir", Stats.Tiempo(s.Record)),
-                Campo("🔥 Racha", racha == null ? "0 días" : $"{racha.Racha} días (mejor: {racha.Mejor})"),
+                Campo("🔥 Racha", $"{racha.Actual} días (mejor: {racha.Mejor})"),
                 Campo("🏅 Medallas", f == null ? "—" : Stats.Num(f.Medallas)),
             },
             footer = new { text = "Minecraft 224" },
@@ -230,7 +230,7 @@ public partial class Comandos
 
     private static int ColorRango(string rango) => rango switch
     {
-        "Leyenda" => 0xF5C451, "Maestro" => 0xC77DFF, "Élite" => 0x4DA3FF, "Veterano" => 0xC0C8D0, "Aventurero" => 0x5FD068, _ => 0x8A8F98,
+        "Leyenda" => 0xF5C451, "Héroe" => 0xFF7A3D, "Maestro" => 0xC77DFF, "Campeón" => 0xFF5C8A, "Élite" => 0x4DA3FF, "Veterano" => 0xC0C8D0, "Valiente" => 0xE05A4F, "Aventurero" => 0x5FD068, "Aprendiz" => 0x3ECFB2, _ => 0x8A8F98,
     };
 
     // ---------- /carta ----------

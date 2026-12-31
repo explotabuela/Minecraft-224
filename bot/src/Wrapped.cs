@@ -149,6 +149,18 @@ public class Wrapped
         }
     }
 
+    // Solo apunta el día (lo ve por RCON, sin contar una entrada)
+    public void Visto(string jugador)
+    {
+        lock (_candado)
+        {
+            var j = De(jugador);
+            if (j.Dias.Contains(DateTime.Now.Day)) return;
+            j.Dias.Add(DateTime.Now.Day);
+            Guardar();
+        }
+    }
+
     public void Mensaje(string jugador) { lock (_candado) { De(jugador).Mensajes++; Guardar(); } }
 
     // Logros de Minecraft (en el log salen en inglés)

@@ -18,6 +18,8 @@ public class Pagina
     private readonly Anunciador _avisos;
     private readonly GitHub _github;
     private readonly Alias _alias;
+    public Dias DiasJugados { get; } = new();
+    private DateTime _ultimoVistazo = DateTime.MinValue;
 
     private DateTime _ultima = DateTime.MinValue;
     private DateTime _ultimoHistorial = DateTime.MinValue;
@@ -97,6 +99,12 @@ public class Pagina
         while (!cancelar.IsCancellationRequested)
         {
             _presencia.Tick();
+            if (DateTime.Now - _ultimoVistazo >= TimeSpan.FromMinutes(2))
+            {
+                _ultimoVistazo = DateTime.Now;
+                try { foreach (var n in await _stats.RegistrarConectadosAsync()) { var pj = _alias.Principal(n); DiasJugados.Marcar(pj); _wrapped.Visto(pj); } }
+                catch (Exception ex) { Console.WriteLine($"[Días] {ex.Message}"); }
+            }
             var desde = DateTime.Now - _ultima;
             if (desde >= TimeSpan.FromMinutes(Math.Max(1, _config.MinutosPagina)) || (_pedido && desde >= TimeSpan.FromMinutes(2)))
             {
@@ -115,10 +123,10 @@ public class Pagina
     // Nivel n necesita 50·n·(n-1) de XP: 2→100, 5→1000, 10→4500, 25→30000
     public static int NivelDe(int xp) => (int)Math.Floor((1 + Math.Sqrt(1 + 4 * xp / 50.0)) / 2);
     public static int XpPara(int nivel) => 50 * nivel * (nivel - 1);
-    // Rangos de temporada: cada uno cuesta 10,000 XP más que el anterior
-    public static readonly string[] Rangos = { "Novato", "Aventurero", "Veterano", "Élite", "Maestro", "Leyenda" };
-    public const int XpPorRango = 10000;
-    public static int RangoNum(int xp) => Math.Clamp(xp / XpPorRango, 0, Rangos.Length - 1);
+    // Rangos de temporada: cada vez cuestan un poco más
+    public static readonly string[] Rangos = { "Novato", "Aprendiz", "Aventurero", "Valiente", "Veterano", "Élite", "Campeón", "Maestro", "Héroe", "Leyenda" };
+    public static readonly int[] XpRango = { 0, 500, 1200, 2000, 3000, 4500, 6500, 9000, 12000, 16000 };
+    public static int RangoNum(int xp) { var n = 0; for (var i = 0; i < XpRango.Length; i++) if (xp >= XpRango[i]) n = i; return n; }
     public static string RangoDe(int xp) => Rangos[RangoNum(xp)];
 
     private static string ClaseDe(Stats.De s, List<Stats.De> todos)
@@ -150,7 +158,7 @@ public class Pagina
         var mes = DateTime.Now.ToString("yyyy-MM");
 
         // 0. Apuntar el UUID de los que están conectados (para bajar sus skins)
-        try { await _stats.RegistrarConectadosAsync(); } catch (Exception ex) { Console.WriteLine($"[Skins] No pude ver quién está conectado: {ex.Message}"); }
+        try { foreach (var n in await _stats.RegistrarConectadosAsync()) { var pj = _alias.Principal(n); DiasJugados.Marcar(pj); _wrapped.Visto(pj); } } catch (Exception ex) { Console.WriteLine($"[Skins] No pude ver quién está conectado: {ex.Message}"); }
 
         // 1. Stats de todos (ya juntando Java + Bedrock)
         var todos = await _stats.TodosAsync();
@@ -172,11 +180,11 @@ public class Pagina
         var especiales = new Dictionary<string, Dictionary<string, string>>();
         foreach (var s in todos)
         {
-            var r = _rachas.De(s.Nombre);
+            var rd = DiasJugados.Racha(s.Nombre);
             valores[s.Nombre] = new()
             {
                 ["horas"] = s.Minutos / 60, ["minado"] = s.Minado, ["diamantes"] = s.Diamantes, ["netherita"] = s.Netherita, ["mobs"] = s.Mobs,
-                ["metros"] = s.Metros, ["record"] = s.Record, ["mejorRacha"] = r?.Mejor ?? 0, ["muertes"] = s.Muertes,
+                ["metros"] = s.Metros, ["record"] = s.Record, ["mejorRacha"] = rd.Mejor, ["muertes"] = s.Muertes,
                 ["mensajes"] = _wrapped.MensajesTotales(s.Nombre), ["capturas"] = conteoCapturas.GetValueOrDefault(s.Nombre),
             };
             var e = new Dictionary<string, string>();
@@ -238,14 +246,14 @@ public class Pagina
         // 4. Nivel, rango y clase de cada quien
         var jugadores = todos.Select(s =>
         {
-            var r = _rachas.De(s.Nombre);
-            var dias = _wrapped.DiasJugados(s.Nombre);
+            var rd = DiasJugados.Racha(s.Nombre);
+            var dias = DiasJugados.Cuantos(s.Nombre);
             var meds = _medallas.Total(s.Nombre);
             var xp = XpDe(s, dias, meds);
             var nivel = NivelDe(xp);
             return new Jugador
             {
-                Nombre = s.Nombre, S = s, Racha = r?.Racha ?? 0, MejorRacha = r?.Mejor ?? 0,
+                Nombre = s.Nombre, S = s, Racha = rd.Actual, MejorRacha = rd.Mejor,
                 Mensajes = _wrapped.MensajesTotales(s.Nombre), Dias = dias, Xp = xp, Nivel = nivel,
                 XpNivel = XpPara(nivel), XpSiguiente = XpPara(nivel + 1), Rango = RangoDe(xp),
                 Clase = ClaseDe(s, todos), Medallas = meds,

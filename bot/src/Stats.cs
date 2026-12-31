@@ -96,14 +96,16 @@ public class Stats
     private const string RutaConocidos = "jugadores_conocidos.json";
     private static readonly Regex RegexUuid = new(@"(\.?[A-Za-z0-9_]{2,16}) \(([0-9a-fA-F-]{32,36})\)");
 
-    public async Task RegistrarConectadosAsync()
+    public async Task<List<string>> RegistrarConectadosAsync()
     {
         var r = await _rcon.ComandoAsync("list uuids");
+        var nombres = RegexUuid.Matches(r).Select(m => m.Groups[1].Value).ToList();
         var conocidos = Archivo.Leer<Dictionary<string, string>>(RutaConocidos);
         var cambio = false;
         foreach (Match m in RegexUuid.Matches(r))
             if (conocidos.GetValueOrDefault(m.Groups[1].Value) != m.Groups[2].Value) { conocidos[m.Groups[1].Value] = m.Groups[2].Value; cambio = true; }
         if (cambio) Archivo.Guardar(RutaConocidos, conocidos);
+        return nombres;
     }
 
     // Nombre y UUID de todos los que han entrado: de usercache.json si se puede leer, si no de lo visto por RCON

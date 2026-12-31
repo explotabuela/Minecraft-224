@@ -17,7 +17,7 @@
     const enLinea = () => new Map(((D.presencia && D.presencia.enLinea) || []).map(x => [x.nombre.toLowerCase(), x.desde]));
     const promedio = k => js.reduce((s, j) => s + (Number(j[k]) || 0), 0) / Math.max(1, js.length);
     const lugarEn = (n, k, menos = false) => 1 + js.filter(j => menos ? (j[k] || 0) < (App.jugador(n)[k] || 0) : (j[k] || 0) > (App.jugador(n)[k] || 0)).length;
-    const COLOR_RANGO = { Leyenda: "#f5c451", Maestro: "#c77dff", "Élite": "#4da3ff", Veterano: "#c9d1d9", Aventurero: "#5fd068", Novato: "#8a8f98" };
+    const COLOR_RANGO = { Leyenda: "#f5c451", "Héroe": "#ff7a3d", Maestro: "#c77dff", "Campeón": "#ff5c8a", "Élite": "#4da3ff", Veterano: "#c9d1d9", Valiente: "#e05a4f", Aventurero: "#5fd068", Aprendiz: "#3ecfb2", Novato: "#8a8f98" };
     const medallasDe = j => (j.medallas || []).filter(m => !m.unica).reduce((s, m) => s + (m.nivel || 0), 0);
 
     // Metas "de veterano": las barras se llenan contra esto (o contra el mejor, si alguien ya lo pasó).
@@ -27,7 +27,7 @@
       ["horas", "Horas jugadas", "reloj", v => dec(v) + " h"], ["diamantes", "Diamantes", "gema", num], ["netherita", "Netherita", "lingote", num], ["minado", "Bloques minados", "pico", num],
       ["mobs", "Mobs matados", "espada", num], ["metros", "Caminado", "brujula", v => dec(v / 1000) + " km"], ["muertes", "Muertes", "calavera", num, true],
       ["record", "Récord sin morir", "escudo", App.tiempo], ["mejorRacha", "Mejor racha", "llama", v => num(v) + " días"],
-      ["mensajes", "Mensajes", "chat", num], ["dias", "Días jugados", "calendario", num],
+      ["dias", "Días jugados", "calendario", num],
     ];
 
     // =====================================================
