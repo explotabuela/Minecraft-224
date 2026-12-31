@@ -610,7 +610,7 @@
       if (!A || !B) return;
       history.replaceState(null, "", `#vs-${encodeURIComponent(A.nombre)}-${encodeURIComponent(B.nombre)}`);
       const CAMPOS = [["nivel", "Nivel", num], ["horas", "Horas", v => dec(v)], ["diamantes", "Diamantes", num], ["minado", "Bloques", num], ["mobs", "Mobs", num],
-        ["metros", "Km", v => dec(v / 1000)], ["record", "Sin morir", App.tiempo], ["mejorRacha", "Racha", num], ["muertes", "Muertes (menos gana)", num, true]];
+        ["metros", "Km", v => dec(v / 1000)], ["record", "Sin morir", App.tiempo], ["mejorRacha", "Racha", num], ["muertes", "Menos muertes", num, true]];
       let pa = 0, pb = 0;
       const filas = CAMPOS.map(([k, t, f, menos]) => {
         const va = Number(k === "medallas" ? medallasDe(A) : A[k] || 0), vb = Number(k === "medallas" ? medallasDe(B) : B[k] || 0), max = Math.max(1, va, vb);
@@ -628,15 +628,25 @@
         el("div", { class: "acciones-fila" },
           el("button", { class: "boton-icono lleno", type: "button", html: icono("actualizar") + "Revancha", onclick: () => { c.cerrar(); setTimeout(() => vs(bn, an), 150); } }),
           el("button", { class: "boton-icono", type: "button", html: icono("compartir") + "Compartir", onclick: () => Compartir.compartirLink(App.paginaUrl.replace(/#.*$/, "") + `#vs-${encodeURIComponent(A.nombre)}-${encodeURIComponent(B.nombre)}`, `${A.nombre} vs ${B.nombre}`) })));
+      const marcador = el("div", { class: "vs-marcador", html: '<span class="a">0</span><i>-</i><span class="b">0</span>' });
       const lado = (j, cl) => el("div", { class: "vs-peleador " + cl },
         imgSkin(j.nombre, { pose: cl === "izq" ? "kicking" : "archer", clase: "vs-skin", tam: 300 }),
         el("b", { class: "vs-nombre", text: j.nombre }), el("small", { text: `Nivel ${num(j.nivel || 1)} · ${j.clase || ""}` }));
       const cont = el("div", { class: "vs-pelea" },
-        el("div", { class: "vs-arriba" }, lado(A, "izq"), el("div", { class: "vs-rayo", html: icono("rayo", 64) + "<b>VS</b>" }), lado(B, "der")),
+        el("div", { class: "vs-arriba" }, lado(A, "izq"), el("div", { class: "vs-rayo", html: icono("rayo", 64) + "<b>VS</b>" }, marcador), lado(B, "der")),
         el("div", { class: "vs-filas" }, filas), final);
       const c = App.cine(cont, { alCerrar: () => { if (location.hash.startsWith("#vs-")) history.replaceState(null, "", location.pathname + location.search); } });
       // Las stats van saliendo una por una
-      filas.forEach((f, i) => setTimeout(() => f.classList.add("ver"), 1300 + i * 380));
+      let ma = 0, mb = 0;
+      filas.forEach((f, i) => setTimeout(() => {
+        f.classList.add("ver");
+        const ga = f.querySelector(".vs-lado.a.gana"), gb = f.querySelector(".vs-lado.b.gana");
+        if (ga) ma++; if (gb) mb++;
+        const sa2 = marcador.querySelector(".a"), sb2 = marcador.querySelector(".b");
+        sa2.textContent = ma; sb2.textContent = mb;
+        const quien = ga ? sa2 : gb ? sb2 : null;
+        if (quien) { quien.classList.remove("pum"); void quien.offsetWidth; quien.classList.add("pum"); }
+      }, 1300 + i * 380));
       setTimeout(() => final.classList.add("ver"), 1300 + filas.length * 380 + 200);
     }
     App.vs = vs;
