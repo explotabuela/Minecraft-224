@@ -38,6 +38,8 @@ public class Pagina
     public event Func<string, List<Liga.Fila>, Task>? CampeonNuevo;
     public Func<string, Task<string>>? Rcon { get; set; }
     private readonly Dictionary<string, int> _rangoEnviado = new();
+    private const string RutaRangos = "rangos.json";
+    private readonly Dictionary<string, int> _rangoVisto = Archivo.Leer<Dictionary<string, int>>(RutaRangos);
 
     public class Jugador
     {
@@ -128,6 +130,11 @@ public class Pagina
     public static readonly int[] XpRango = { 0, 500, 1200, 2000, 3000, 4500, 6500, 9000, 12000, 16000 };
     public static int RangoNum(int xp) { var n = 0; for (var i = 0; i < XpRango.Length; i++) if (xp >= XpRango[i]) n = i; return n; }
     public static string RangoDe(int xp) => Rangos[RangoNum(xp)];
+    public static int ColorRango(string r) => r switch
+    {
+        "Leyenda" => 0xFFB01F, "Héroe" => 0xFF3B3B, "Maestro" => 0xFF8A3D, "Campeón" => 0xFF5CA8, "Élite" => 0xB388FF,
+        "Veterano" => 0x2F7BFF, "Valiente" => 0x4FC3F7, "Aventurero" => 0x2ECC71, "Aprendiz" => 0x7CD992, _ => 0x9AA0A6,
+    };
 
     private static string ClaseDe(Stats.De s, List<Stats.De> todos)
     {
@@ -259,6 +266,29 @@ public class Pagina
                 Clase = ClaseDe(s, todos), Medallas = meds,
             };
         }).OrderByDescending(j => j.Xp).ToList();
+
+        // Aviso en Discord cuando alguien sube de rango (la primera vez solo se apunta)
+        var cambioRango = false;
+        foreach (var j in jugadores)
+        {
+            var n = RangoNum(j.Xp);
+            if (_rangoVisto.TryGetValue(j.Nombre, out var antes) && n > antes)
+            {
+                try
+                {
+                    await _avisos.AnunciarAsync($"⬆️ **{j.Nombre}** subió a rango **{Rangos[n]}**", new
+                    {
+                        title = $"¡{j.Nombre} ahora es {Rangos[n]}!",
+                        description = $"Nivel **{j.Nivel}** · **{j.Xp:N0}** XP" + (n + 1 < Rangos.Length ? $"\nSiguiente: **{Rangos[n + 1]}** a los {XpRango[n + 1]:N0} XP" : "\nYa llegó al rango más alto 👑"),
+                        color = ColorRango(Rangos[n]),
+                        thumbnail = new { url = Skins.CuerpoUrl(j.Nombre) },
+                    }, nombre: j.Nombre, avatar: Webhook.Cara(j.Nombre));
+                }
+                catch (Exception ex) { Console.WriteLine($"[Rango] No pude avisar: {ex.Message}"); }
+            }
+            if (!_rangoVisto.TryGetValue(j.Nombre, out var v) || v != n) { _rangoVisto[j.Nombre] = n; cambioRango = true; }
+        }
+        if (cambioRango) Archivo.Guardar(RutaRangos, _rangoVisto);
 
         // Rango de cada quien al server (para el título en el chat y en el Tab)
         if (Rcon != null)
