@@ -230,7 +230,7 @@ public partial class Comandos
 
     private static int ColorRango(string rango) => rango switch
     {
-        "Leyenda" => 0xF5C451, "Héroe" => 0xFF7A3D, "Maestro" => 0xC77DFF, "Campeón" => 0xFF5C8A, "Élite" => 0x4DA3FF, "Veterano" => 0xC0C8D0, "Valiente" => 0xE05A4F, "Aventurero" => 0x5FD068, "Aprendiz" => 0x3ECFB2, _ => 0x8A8F98,
+        "Aprendiz" => 0x7CD992, "Aventurero" => 0x2ECC71, "Valiente" => 0x4FC3F7, "Veterano" => 0x2F7BFF, "Élite" => 0xB388FF, "Campeón" => 0xFF5CA8, "Maestro" => 0xFF8A3D, "Héroe" => 0xFF3B3B, "Leyenda" => 0xFFB01F, _ => 0x9AA0A6,
     };
 
     // ---------- /carta ----------
