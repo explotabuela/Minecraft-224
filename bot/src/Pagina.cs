@@ -101,6 +101,7 @@ public class Pagina
         while (!cancelar.IsCancellationRequested)
         {
             _presencia.Tick();
+            await AnioNuevoAsync();
             if (DateTime.Now - _ultimoVistazo >= TimeSpan.FromMinutes(2))
             {
                 _ultimoVistazo = DateTime.Now;
@@ -129,6 +130,43 @@ public class Pagina
     public static readonly string[] Rangos = { "Novato", "Aprendiz", "Aventurero", "Valiente", "Veterano", "Élite", "Campeón", "Maestro", "Héroe", "Leyenda" };
     public static readonly int[] XpRango = { 0, 500, 1200, 2000, 3000, 4500, 6500, 9000, 12000, 16000 };
     public static int RangoNum(int xp) { var n = 0; for (var i = 0; i < XpRango.Length; i++) if (xp >= XpRango[i]) n = i; return n; }
+    // Mensaje de Año Nuevo en Discord con lo que hizo la banda en 2026 (una sola vez)
+    private const string RutaAnio = "anio_nuevo_2027.txt";
+    private async Task AnioNuevoAsync()
+    {
+        var ahora = DateTime.Now;
+        if (ahora < new DateTime(2027, 1, 1, 0, 0, 0) || ahora > new DateTime(2027, 1, 1, 12, 0, 0) || File.Exists(RutaAnio)) return;
+        File.WriteAllText(RutaAnio, ahora.ToString("O"));
+        var texto = "Gracias por jugar en la 224 este año. ¡Nos vemos el martes 5 contra El Año Viejo! 🔥";
+        var campos = new List<object>();
+        try
+        {
+            var todos = (await _stats.TodosAsync()).Where(x => x.Minutos > 0).ToList();
+            int gano = 0; foreach (var x in todos) gano |= x.Gano;
+            var jefes = System.Numerics.BitOperations.PopCount((uint)gano);
+            string top(Func<Stats.De, int> f) { var t = todos.OrderByDescending(f).FirstOrDefault(); return t == null ? "-" : t.Nombre; }
+            campos.Add(new { name = "⛏️ Bloques minados", value = $"**{todos.Sum(x => (long)x.Minado):N0}**", inline = true });
+            campos.Add(new { name = "⚔️ Monstruos matados", value = $"**{todos.Sum(x => (long)x.Mobs):N0}**", inline = true });
+            campos.Add(new { name = "💀 Muertes", value = $"**{todos.Sum(x => (long)x.Muertes):N0}**", inline = true });
+            campos.Add(new { name = "⏱️ Horas jugadas", value = $"**{todos.Sum(x => (long)x.Minutos) / 60:N0}**", inline = true });
+            campos.Add(new { name = "💎 Diamantes", value = $"**{todos.Sum(x => (long)x.Diamantes):N0}**", inline = true });
+            campos.Add(new { name = "👑 Jefes vencidos", value = $"**{jefes}** de 8", inline = true });
+            campos.Add(new { name = "🏆 Los más", value = $"Más horas: **{top(x => x.Minutos)}**\nMás monstruos: **{top(x => x.Mobs)}**\nMás bloques: **{top(x => x.Minado)}**\nMás muertes: **{top(x => x.Muertes)}** 💀", inline = false });
+        }
+        catch (Exception ex) { Console.WriteLine($"[Año nuevo] Sin stats: {ex.Message}"); }
+        try
+        {
+            await _avisos.AnunciarAsync("🎆 **¡FELIZ 2027, BANDA!** 🎆", new
+            {
+                title = "🎆 Así se despidió la 224 del 2026",
+                description = texto,
+                color = 0xFFB01F,
+                fields = campos,
+            });
+        }
+        catch (Exception ex) { Console.WriteLine($"[Año nuevo] No pude avisar: {ex.Message}"); File.Delete(RutaAnio); }
+    }
+
     public static string RangoDe(int xp) => Rangos[RangoNum(xp)];
     public static int ColorRango(string r) => r switch
     {
